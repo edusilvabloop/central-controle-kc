@@ -1,5 +1,5 @@
 // Central de Controle · KC Cursos — service worker das notificações
-// v11 - comparativo de periodos
+// v12 - decisoes do dia (beta)
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 
 self.addEventListener('install', () => self.skipWaiting());

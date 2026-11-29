@@ -111,7 +111,9 @@ td:first-child{white-space:normal;min-width:220px;max-width:440px}
 details{font-size:14px;color:var(--mut)}
 summary{cursor:pointer;color:var(--ink);min-height:32px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,14,19,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);display:flex;justify-content:center;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);z-index:5}
-.nav button{flex:1;max-width:220px;min-height:48px;border-radius:12px;border:0;background:transparent;color:var(--mut);font-size:14px}
+.nav button{flex:1;max-width:220px;min-height:52px;border-radius:12px;border:0;background:transparent;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;position:relative}
+.nav button i{font-style:normal;font-size:19px}
+.nav .badge{position:absolute;top:4px;right:calc(50% - 22px);background:#FF6600;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center}
 .nav button[aria-current=page]{background:var(--p);color:var(--ink);font-weight:600}
 .form{max-width:440px;margin:0 auto;width:100%;display:grid;gap:14px}
 .form ol{margin:0;padding-left:20px;display:grid;gap:8px}
@@ -214,6 +216,22 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .dl.up{color:var(--ok)}.dl.down{color:var(--bad)}.dl.neu{color:var(--mut)}
 .tag-a{font-size:11px;color:var(--warn);margin-left:6px}
 @media(max-width:640px){.cmp-grid{grid-template-columns:repeat(2,1fr)}}
+
+.beta{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#111;background:#FF6600;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.dc{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;display:grid;gap:10px}
+.dc-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.dc-nome{font-weight:600;line-height:1.25;text-align:left}
+.dc-camp{font-size:12.5px;color:var(--mut);margin-top:2px}
+.dc-acao{flex:none;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.dc-acao.subir{background:rgba(34,197,94,.15);color:var(--ok)}
+.dc-acao.reduzir{background:rgba(251,191,36,.15);color:#FBBF24}
+.dc-acao.pausar{background:rgba(239,68,68,.15);color:var(--bad)}
+.dc-valor{font-size:22px;font-weight:700}
+.dc-motivo{font-size:14px;color:var(--ink);opacity:.9}
+.dc-bts{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.fd{background:var(--p);border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:14px;display:grid;gap:8px}
+.fd pre{margin:0;font:inherit;font-size:14px;white-space:pre-wrap;line-height:1.5}
+.hist{font-size:13px;color:var(--mut);padding:8px 0;border-bottom:1px solid var(--ln)}
 </style>
 </head>
 <body>
@@ -366,6 +384,25 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
   </section>
 
 
+
+  <!-- DECISÕES (BETA) -->
+  <section id="tela-decisoes" hidden>
+    <div style="display:grid;gap:14px" id="dc-wrap">
+      <section class="card">
+        <div class="cab"><h2>🧠 Decisões do dia<span class="beta">BETA</span></h2></div>
+        <p class="nota" style="margin:6px 0 0">Toda noite, às 23h38, a Central olha os últimos 3 dias e sugere o que subir, reduzir ou pausar, sempre respeitando a regra dos 2–3 dias entre mudanças de orçamento. <b>Nada acontece sem o seu toque em Aprovar.</b> Por ser versão de teste, confira os números antes de aprovar.</p>
+      </section>
+      <p class="aviso erro" id="dc-erro" hidden></p>
+      <div id="dc-pend" style="display:grid;gap:10px"></div>
+      <section class="card">
+        <div class="cab"><h2>⚠️ Criativos cansando</h2></div>
+        <p class="nota" style="margin:6px 0 10px">Só alerta, não pausa nada. Compara os 3 últimos dias com os 7 dias anteriores de criativos que vinham vendendo bem.</p>
+        <div id="dc-fad" style="display:grid;gap:10px"></div>
+      </section>
+      <details class="card"><summary>Histórico de decisões</summary><div id="dc-hist"></div></details>
+    </div>
+  </section>
+
   <!-- RECUPERAR -->
   <section id="tela-recuperar" hidden>
     <div style="display:grid;gap:14px" id="rc-wrap">
@@ -460,9 +497,10 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 </div>
 
 <nav class="nav" id="nav" hidden>
-  <button type="button" data-tela="painel" aria-current="page">📊 Painel</button>
-  <button type="button" data-tela="recuperar">💸 Recuperar</button>
-  <button type="button" data-tela="notif">🔔 Notificações</button>
+  <button type="button" data-tela="painel" aria-current="page"><i>📊</i>Painel</button>
+  <button type="button" data-tela="decisoes"><i>🧠</i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
+  <button type="button" data-tela="recuperar"><i>💸</i>Recuperar</button>
+  <button type="button" data-tela="notif"><i>🔔</i>Avisos</button>
 </nav>
 
 <script>
@@ -491,6 +529,7 @@ function tela(nome) {
   $('tela-painel').hidden = nome !== 'painel';
   $('tela-notif').hidden = nome !== 'notif';
   $('tela-recuperar').hidden = nome !== 'recuperar';
+  $('tela-decisoes').hidden = nome !== 'decisoes';
   $('nav').hidden = nome === 'entrar';
   document.querySelectorAll('.nav button').forEach((b) => { if (b.dataset.tela === nome) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
@@ -763,6 +802,57 @@ function rankingCmp() {
   }));
 }
 
+
+// Decisões do dia (BETA)
+let dcDados = null;
+const DC_ROT = { subir: '⬆️ Subir 20%', reduzir: '⬇️ Reduzir 20%', pausar: '⏸️ Pausar' };
+async function dcCarregar() {
+  try { dcDados = await chamar('decisoes', { codigo: st.codigo, acao: 'listar' }); $('dc-erro').hidden = true; dcDesenhar(); }
+  catch (e) { if (e.status === 403) { guardar.del('kc_codigo'); st.codigo = ''; tela('entrar'); return; } $('dc-erro').textContent = 'Não foi possível carregar (' + e.message + ').'; $('dc-erro').hidden = false; }
+}
+function dcBadge(n) { const b = $('dc-badge'); b.textContent = n; b.hidden = !n; }
+function dcDesenhar() {
+  const d = dcDados; if (!d) return;
+  const P = $('dc-pend'); P.textContent = '';
+  dcBadge(d.pendentes.length);
+  if (!d.pendentes.length) { const p = el('p', 'nota', 'Nenhuma decisão pendente agora. As próximas sugestões saem hoje às 23h38. 👌'); P.append(p); }
+  for (const x of d.pendentes) {
+    const c = el('article', 'dc');
+    const top = el('div', 'dc-top'); const esq = el('div');
+    esq.append(el('div', 'dc-nome', x.objeto_nome || x.objeto_id), el('div', 'dc-camp', (x.nivel === 'anuncio' ? 'Anúncio · ' + (x.campanha_nome || '') : 'Campanha') + ' · sugerido em ' + x.dia.slice(8, 10) + '/' + x.dia.slice(5, 7)));
+    top.append(esq, el('span', 'dc-acao ' + x.acao, DC_ROT[x.acao] || x.acao)); c.append(top);
+    if (x.valor_atual != null && x.valor_novo != null) c.append(el('div', 'dc-valor', R(Number(x.valor_atual)) + ' → ' + R(Number(x.valor_novo)) + ' /dia'));
+    c.append(el('div', 'dc-motivo', x.motivo));
+    const bts = el('div', 'dc-bts');
+    const ok = el('button', 'acao verde', '✅ Aprovar'); ok.type = 'button';
+    const no = el('button', 'acao', 'Ignorar'); no.type = 'button';
+    ok.addEventListener('click', () => dcDecidir(x, 'aprovar', ok, no));
+    no.addEventListener('click', () => dcDecidir(x, 'ignorar', ok, no));
+    bts.append(ok, no); c.append(bts); P.append(c);
+  }
+  const Fd = $('dc-fad'); Fd.textContent = '';
+  if (!d.fadiga.length) Fd.append(el('p', 'nota', 'Nenhum criativo campeão mostrando sinais de cansaço nos últimos dias. ✅'));
+  for (const a of d.fadiga) {
+    const c = el('article', 'fd');
+    c.append(el('div', 'dc-nome', '⚠️ ' + (a.ad_nome || a.ad_id)), el('div', 'dc-camp', (a.campanha_nome || '') + ' · ' + a.dia.slice(8, 10) + '/' + a.dia.slice(5, 7) + ' · ' + a.sinais + ' de 4 sinais'));
+    c.append(el('pre', '', a.texto));
+    Fd.append(c);
+  }
+  const H = $('dc-hist'); H.textContent = '';
+  if (!d.historico.length) H.append(el('p', 'nota', 'Ainda sem histórico.'));
+  const ST = { aprovada: '✅ Aprovada', ignorada: '✖️ Ignorada', erro: '⚠️ Erro', expirada: '⌛ Expirou' };
+  for (const x of d.historico) H.append(el('div', 'hist', x.dia.slice(8, 10) + '/' + x.dia.slice(5, 7) + ' · ' + (ST[x.status] || x.status) + ' · ' + (DC_ROT[x.acao] || x.acao) + ' · ' + (x.objeto_nome || '') + (x.resultado ? ' — ' + x.resultado : '')));
+}
+async function dcDecidir(x, acao, ok, no) {
+  if (acao === 'aprovar' && !confirm((DC_ROT[x.acao] || x.acao) + '\n' + (x.objeto_nome || '') + (x.valor_novo ? '\n' + R(Number(x.valor_atual)) + ' → ' + R(Number(x.valor_novo)) : '') + '\n\nConfirmar no Meta?')) return;
+  ok.disabled = no.disabled = true; ok.textContent = acao === 'aprovar' ? 'Aplicando…' : ok.textContent;
+  try {
+    const r = await chamar('decisoes', { codigo: st.codigo, acao, id: x.id });
+    if (!r.ok) throw new Error(r.erro || 'erro');
+    await dcCarregar();
+  } catch (e) { $('dc-erro').textContent = 'Não deu certo: ' + e.message; $('dc-erro').hidden = false; ok.disabled = no.disabled = false; ok.textContent = '✅ Aprovar'; }
+}
+
 let freqSeq = 0;
 async function carregarFreq() {
   const seq = ++freqSeq; const chaveAtual = st.de + '|' + st.ate + '|' + st.grupo;
@@ -921,8 +1011,8 @@ marcarGrupo();
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { st.nivel = t.dataset.nivel; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t ? 'true' : 'false')); ranking(); }));
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
-$('recarregar').addEventListener('click', () => { if (!$('tela-recuperar').hidden) rcCarregar(); else carregar(); });
-document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); }));
+$('recarregar').addEventListener('click', () => { if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
+document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); }));
 new ResizeObserver(() => { if (!$('tela-painel').hidden) grafico(); }).observe($('grafico'));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); });
 setInterval(() => { if (document.visibilityState === 'visible' && st.codigo && !$('tela-painel').hidden) carregar(); }, 120000);
@@ -1086,7 +1176,7 @@ $('rc-dias').addEventListener('change', (e) => { rc.dias = Number(e.target.value
 
 // Início
 marcarPeriodo();
-if (st.codigo) { tela('painel'); carregar(); } else tela('entrar');
+if (st.codigo) { tela('painel'); carregar(); dcCarregar(); } else tela('entrar');
 }
 </script>
 </body>
