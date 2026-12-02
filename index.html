@@ -253,6 +253,37 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .fn-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .fn-split div{background:var(--p2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mut)}
 .fn-split b{display:block;font-size:17px;color:var(--ink)}
+
+.tf-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tf-top h2{margin:0}
+.tf-prog{height:8px;background:var(--p2);border-radius:99px;overflow:hidden;margin-top:10px}
+.tf-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4F6BF5,#22C55E);border-radius:99px;transition:width .4s}
+.tf-add{display:flex;gap:8px;margin-top:14px}
+.tf-add input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);padding:0 14px;font:inherit}
+.tf-add button{min-width:48px;min-height:48px;border-radius:12px;border:0;background:var(--ok);color:#06210F;font-size:24px;font-weight:800}
+.tf-mais{background:none;border:0;color:var(--mut);font-size:13.5px;padding:8px 2px;min-height:40px}
+.tf-form{display:grid;gap:10px;margin-top:4px}
+.tf-form .lin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf-form label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.tf-form input,.tf-form select,.tf-form textarea{min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);padding:8px 10px;font:inherit;font-size:15px}
+.tf-form textarea{min-height:64px;resize:vertical}
+.tf-form label.tf-estrela{display:flex;align-items:center;align-self:end;gap:10px;font-size:15px;color:var(--ink);min-height:44px;border:1px solid var(--ln);border-radius:10px;background:var(--p2);padding:0 12px}
+.tf-estrela input{width:22px;height:22px;min-height:0;accent-color:var(--warn)}
+.tf-grupo h3{font-size:14px;margin:4px 2px 8px;color:var(--mut);font-weight:600;display:flex;gap:6px;align-items:center}
+.tf-grupo h3 b{background:var(--p2);border:1px solid var(--ln);border-radius:99px;padding:0 8px;font-size:12px;color:var(--ink)}
+.tf-grupo.atraso h3{color:var(--bad)}
+.tf-item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;background:var(--p);border:1px solid var(--ln);margin-bottom:8px}
+.tf-item.pri{border-color:rgba(245,184,61,.45);background:linear-gradient(90deg,rgba(245,184,61,.08),var(--p) 40%)}
+.tf-ck{flex:none;width:44px;height:44px;margin:-6px -4px -6px -6px;border:0;background:none;display:grid;place-items:center}
+.tf-ck span{width:24px;height:24px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-size:14px;color:#06210F;transition:all .2s}
+.tf-item.feita .tf-ck span{background:var(--ok);border-color:var(--ok)}
+.tf-corpo{flex:1;background:none;border:0;text-align:left;padding:2px 0;min-height:32px}
+.tf-corpo .t{font-size:15.5px;color:var(--ink);line-height:1.35;word-break:break-word}
+.tf-corpo .m{font-size:12.5px;color:var(--mut);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.tf-corpo .m .at{color:#8FB4FF}
+.tf-item.feita .t{text-decoration:line-through;color:var(--mut)}
+.tf-vazio{text-align:center;color:var(--mut);font-size:14px;padding:18px 0}
+.nav button .badge.az{background:var(--gas)}
 </style>
 </head>
 <body>
@@ -434,6 +465,32 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
   </section>
 
   <!-- RECUPERAR -->
+
+  <!-- TAREFAS -->
+  <section id="tela-tarefas" hidden>
+    <div style="display:grid;gap:14px" id="tf-wrap">
+      <section class="card">
+        <div class="tf-top"><div><h2>✅ Minhas tarefas</h2><span class="lbl" id="tf-hoje"></span></div><b id="tf-cont" style="font-size:15px"></b></div>
+        <div class="tf-prog"><i id="tf-barra"></i></div>
+        <form class="tf-add" id="tf-add" autocomplete="off">
+          <input id="tf-titulo" maxlength="300" placeholder="O que você precisa fazer?" aria-label="Nova tarefa" enterkeyhint="done">
+          <button type="submit" aria-label="Adicionar tarefa">+</button>
+        </form>
+        <button type="button" class="tf-mais" id="tf-mais" aria-expanded="false">⚙︎ Dia, horário, prioridade e repetição</button>
+        <div class="tf-form" id="tf-form" hidden>
+          <div class="lin"><label>Dia<input type="date" id="tf-dia"></label><label>Avisar às<input type="time" id="tf-hora"></label></div>
+          <div class="lin"><label>Repetir<select id="tf-rep"><option value="">Não repete</option><option value="diaria">Todo dia</option><option value="dias_uteis">Seg a sex</option><option value="semanal">Toda semana</option></select></label>
+            <label class="tf-estrela"><input type="checkbox" id="tf-pri"><span style="white-space:nowrap">⭐ Prioridade</span></label></div>
+          <label>Anotação<textarea id="tf-nota" maxlength="1000" placeholder="Detalhes, links, quem envolver…"></textarea></label>
+          <div class="linha-orc" id="tf-edit-acoes" hidden><button class="acao verde" type="button" id="tf-salvar" style="flex:1">Salvar</button><button class="acao" type="button" id="tf-cancelar" style="flex:1">Cancelar</button><button class="acao" type="button" id="tf-apagar" style="flex:none;color:var(--bad)">Apagar</button></div>
+          <p class="lbl" style="margin:0">Com horário, chega um aviso no celular na hora. Sem dia, a tarefa fica em “Sem data”.</p>
+        </div>
+        <p class="msg erro" id="tf-erro" hidden></p>
+      </section>
+      <div id="tf-lista"></div>
+    </div>
+  </section>
+
   <section id="tela-recuperar" hidden>
     <div style="display:grid;gap:14px" id="rc-wrap">
       <section class="card">
@@ -528,6 +585,7 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 
 <nav class="nav" id="nav" hidden>
   <button type="button" data-tela="painel" aria-current="page"><i>📊</i>Painel</button>
+  <button type="button" data-tela="tarefas"><i>✅</i>Tarefas<span class="badge az" id="tf-badge" hidden></span></button>
   <button type="button" data-tela="decisoes"><i>🧠</i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
   <button type="button" data-tela="recuperar"><i>💸</i>Recuperar</button>
   <button type="button" data-tela="notif"><i>🔔</i>Avisos</button>
@@ -560,6 +618,7 @@ function tela(nome) {
   $('tela-notif').hidden = nome !== 'notif';
   $('tela-recuperar').hidden = nome !== 'recuperar';
   $('tela-decisoes').hidden = nome !== 'decisoes';
+  $('tela-tarefas').hidden = nome !== 'tarefas';
   $('nav').hidden = nome === 'entrar';
   document.querySelectorAll('.nav button').forEach((b) => { if (b.dataset.tela === nome) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
@@ -1100,10 +1159,10 @@ marcarGrupo();
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { st.nivel = t.dataset.nivel; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t ? 'true' : 'false')); ranking(); }));
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
-$('recarregar').addEventListener('click', () => { if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
-document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); }));
+$('recarregar').addEventListener('click', () => { if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
+document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); }));
 new ResizeObserver(() => { if (!$('tela-painel').hidden) grafico(); }).observe($('grafico'));
-document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); if (!$('tela-tarefas').hidden) tfCarregar(); });
 setInterval(() => { if (document.visibilityState === 'visible' && st.codigo && !$('tela-painel').hidden) carregar(); }, 120000);
 
 $('btn-entrar').addEventListener('click', async () => {
@@ -1197,6 +1256,116 @@ function txDesenhar() {
     dd.append(r);
   }
 }
+// ===== TAREFAS (to-do do Edu) =====
+const tf = { lista: [], editando: null };
+const tfHoje = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+const tfDiaTxt = (d) => {
+  if (!d) return '';
+  const h = tfHoje(), dif = Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(h + 'T00:00:00Z')) / 864e5);
+  if (dif === 0) return 'Hoje'; if (dif === 1) return 'Amanhã'; if (dif === -1) return 'Ontem';
+  const w = new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+  return w.replace('.', '');
+};
+const REP = { diaria: 'todo dia', dias_uteis: 'seg a sex', semanal: 'toda semana' };
+async function tfChamar(corpo) {
+  try {
+    const d = await chamar('tarefas', Object.assign({ codigo: st.codigo }, corpo));
+    tf.lista = d.tarefas || []; $('tf-erro').hidden = true; tfDesenhar();
+    return true;
+  } catch (e) {
+    if (e.status === 403) { guardar.del('kc_codigo'); st.codigo = ''; tela('entrar'); return false; }
+    $('tf-erro').textContent = 'Não foi possível salvar (' + e.message + ').'; $('tf-erro').hidden = false; return false;
+  }
+}
+function tfCarregar() { $('tf-wrap').classList.add('esq'); return tfChamar({ acao: 'listar' }).finally(() => $('tf-wrap').classList.remove('esq')); }
+function tfBadge() {
+  const h = tfHoje();
+  const n = tf.lista.filter((t) => !t.feita_em && t.dia && t.dia <= h).length;
+  const b = $('tf-badge'); b.textContent = n; b.hidden = !n;
+}
+function tfItem(t) {
+  const el = document.createElement('div');
+  el.className = 'tf-item' + (t.feita_em ? ' feita' : '') + (t.prioridade && !t.feita_em ? ' pri' : '');
+  const ck = document.createElement('button'); ck.type = 'button'; ck.className = 'tf-ck';
+  ck.setAttribute('aria-label', t.feita_em ? 'Desmarcar tarefa' : 'Marcar como feita');
+  const bola = document.createElement('span'); bola.textContent = t.feita_em ? '✓' : ''; ck.append(bola);
+  ck.addEventListener('click', async () => {
+    el.classList.toggle('feita'); bola.textContent = el.classList.contains('feita') ? '✓' : '';
+    if (!t.feita_em && navigator.vibrate) navigator.vibrate(15);
+    await tfChamar({ acao: 'concluir', id: t.id, feita: !t.feita_em });
+  });
+  const corpo = document.createElement('button'); corpo.type = 'button'; corpo.className = 'tf-corpo';
+  corpo.setAttribute('aria-label', 'Editar: ' + t.titulo);
+  const tt = document.createElement('div'); tt.className = 't'; tt.textContent = (t.prioridade ? '⭐ ' : '') + t.titulo;
+  const m = document.createElement('div'); m.className = 'm';
+  const add = (txt, cls) => { const sp = document.createElement('span'); sp.textContent = txt; if (cls) sp.className = cls; m.append(sp); };
+  const h = tfHoje();
+  if (t.dia && t.dia !== h) add('📅 ' + tfDiaTxt(t.dia));
+  if (t.hora) add('⏰ ' + t.hora.slice(0, 5));
+  if (t.repetir) add('🔁 ' + REP[t.repetir]);
+  if (t.nota) add('📝 ' + (t.nota.length > 40 ? t.nota.slice(0, 40) + '…' : t.nota));
+  if (t.origem === 'atlas') add('🤖 do Atlas', 'at');
+  corpo.append(tt); if (m.childNodes.length) corpo.append(m);
+  corpo.addEventListener('click', () => tfEditar(t));
+  el.append(ck, corpo);
+  return el;
+}
+function tfDesenhar() {
+  const h = tfHoje();
+  const ab = tf.lista.filter((t) => !t.feita_em);
+  const grupos = [
+    { nome: '⚠️ Atrasadas', cls: 'atraso', itens: ab.filter((t) => t.dia && t.dia < h) },
+    { nome: '📌 Hoje', itens: ab.filter((t) => t.dia === h) },
+    { nome: '📅 Próximos dias', itens: ab.filter((t) => t.dia && t.dia > h) },
+    { nome: '🗂️ Sem data', itens: ab.filter((t) => !t.dia) },
+  ];
+  const feitasHoje = tf.lista.filter((t) => t.feita_em && new Date(Date.parse(t.feita_em) - 3 * 3600e3).toISOString().slice(0, 10) === h);
+  const totalHoje = grupos[0].itens.length + grupos[1].itens.length + feitasHoje.length;
+  $('tf-hoje').textContent = new Date(h + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', timeZone: 'UTC' });
+  $('tf-cont').textContent = totalHoje ? feitasHoje.length + ' de ' + totalHoje + ' hoje' : '';
+  $('tf-barra').style.width = (totalHoje ? (feitasHoje.length / totalHoje) * 100 : 0) + '%';
+  const L = $('tf-lista'); L.textContent = '';
+  let algum = false;
+  for (const g of grupos) {
+    if (!g.itens.length) continue; algum = true;
+    const sec = document.createElement('section'); sec.className = 'tf-grupo' + (g.cls ? ' ' + g.cls : '');
+    const h3 = document.createElement('h3'); h3.textContent = g.nome + ' '; const c = document.createElement('b'); c.textContent = g.itens.length; h3.append(c);
+    sec.append(h3); g.itens.forEach((t) => sec.append(tfItem(t))); L.append(sec);
+  }
+  if (!algum) { const p = document.createElement('p'); p.className = 'tf-vazio'; p.textContent = feitasHoje.length ? '🎉 Tudo feito por hoje!' : 'Nenhuma tarefa ainda. Escreva acima e toque em +'; L.append(p); }
+  const feitas = tf.lista.filter((t) => t.feita_em);
+  if (feitas.length) {
+    const d = document.createElement('details'); d.className = 'card';
+    const sm = document.createElement('summary'); sm.textContent = '✔️ Feitas (últimos 3 dias) · ' + feitas.length; d.append(sm);
+    const w = document.createElement('div'); w.style.marginTop = '10px'; feitas.forEach((t) => w.append(tfItem(t))); d.append(w); L.append(d);
+  }
+  tfBadge();
+}
+function tfAbrir(aberto) { $('tf-form').hidden = !aberto; $('tf-mais').setAttribute('aria-expanded', String(aberto)); }
+function tfLimpar() {
+  tf.editando = null; $('tf-titulo').value = ''; $('tf-dia').value = tfHoje(); $('tf-hora').value = ''; $('tf-rep').value = ''; $('tf-pri').checked = false; $('tf-nota').value = '';
+  $('tf-edit-acoes').hidden = true; $('tf-add').querySelector('button').textContent = '+';
+}
+function tfEditar(t) {
+  tf.editando = t.id; $('tf-titulo').value = t.titulo; $('tf-dia').value = t.dia || ''; $('tf-hora').value = t.hora ? t.hora.slice(0, 5) : '';
+  $('tf-rep').value = t.repetir || ''; $('tf-pri').checked = !!t.prioridade; $('tf-nota').value = t.nota || '';
+  $('tf-edit-acoes').hidden = false; $('tf-add').querySelector('button').textContent = '✓'; tfAbrir(true);
+  $('tf-titulo').focus(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function tfSalvar() {
+  const titulo = $('tf-titulo').value.trim(); if (!titulo) { $('tf-titulo').focus(); return; }
+  const tarefa = { id: tf.editando, titulo, dia: $('tf-dia').value || null, hora: $('tf-hora').value || null, repetir: $('tf-rep').value || null, prioridade: $('tf-pri').checked, nota: $('tf-nota').value.trim() };
+  if (tarefa.hora && !tarefa.dia) tarefa.dia = tfHoje();
+  const ok = await tfChamar({ acao: 'salvar', tarefa });
+  if (ok) { const ed = tf.editando; tfLimpar(); if (ed) tfAbrir(false); }
+}
+$('tf-add').addEventListener('submit', (e) => { e.preventDefault(); tfSalvar(); });
+$('tf-salvar').addEventListener('click', tfSalvar);
+$('tf-cancelar').addEventListener('click', () => { tfLimpar(); tfAbrir(false); });
+$('tf-apagar').addEventListener('click', async () => { if (!tf.editando || !confirm('Apagar esta tarefa?')) return; if (await tfChamar({ acao: 'apagar', id: tf.editando })) { tfLimpar(); tfAbrir(false); } });
+$('tf-mais').addEventListener('click', () => tfAbrir($('tf-form').hidden));
+tfLimpar();
+
 async function rcCarregar() {
   $('rc-wrap').classList.add('esq');
   try {
@@ -1265,7 +1434,7 @@ $('rc-dias').addEventListener('change', (e) => { rc.dias = Number(e.target.value
 
 // Início
 marcarPeriodo();
-if (st.codigo) { tela('painel'); carregar(); dcCarregar(); } else tela('entrar');
+if (st.codigo) { tela('painel'); carregar(); dcCarregar(); tfCarregar(); } else tela('entrar');
 }
 </script>
 </body>
