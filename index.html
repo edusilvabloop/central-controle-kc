@@ -232,6 +232,25 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .fd{background:var(--p);border:1px solid rgba(251,191,36,.35);border-radius:16px;padding:14px;display:grid;gap:8px}
 .fd pre{margin:0;font:inherit;font-size:14px;white-space:pre-wrap;line-height:1.5}
 .hist{font-size:13px;color:var(--mut);padding:8px 0;border-bottom:1px solid var(--ln)}
+
+.fn-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fn-tot{font-size:13px;color:var(--mut)}
+.fn-tot b{color:var(--ink);font-size:15px}
+.fn{display:grid;gap:2px;margin-top:12px}
+.fn-et{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center}
+.fn-nome{font-size:14px;color:var(--mut)}
+.fn-trilho{height:28px;background:var(--p2);border-radius:8px;overflow:hidden}
+.fn-barra{height:100%;border-radius:8px;background:var(--gas);min-width:3px;transition:width .4s}
+.fn-num{font-size:16px;font-weight:700;text-align:right;min-width:4.5em}
+.fn-pas{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:10px;font-size:13px;color:var(--mut);padding:3px 0}
+.fn-pas .tx{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding-left:8px;border-left:2px dashed var(--ln)}
+.fn-pas b{color:var(--ink)}
+.fn-pas .vaza{color:var(--warn);font-weight:600}
+.fn-pas .bom{color:var(--ok)}.fn-pas .ruim{color:var(--bad)}
+.fn-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fn-split div{background:var(--p2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.fn-split b{display:block;font-size:17px;color:var(--ink)}
+@media (max-width:560px){.fn-et,.fn-pas{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) auto}.fn-pas{grid-template-columns:minmax(0,7.2em) minmax(0,1fr)}.fn-nome{font-size:13px}}
 </style>
 </head>
 <body>
@@ -340,6 +359,14 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
         <span class="chip">Reembolsos<b id="c-reemb">—</b></span>
         <span class="chip">Vendas sem UTM<b id="c-sem">—</b></span>
       </div>
+
+
+      <section class="card" id="c-funil">
+        <div class="fn-cab"><h2>Funil de conversão</h2><span class="fn-tot" id="fn-tot"></span></div>
+        <div class="fn" id="fn"></div>
+        <div class="fn-split" id="fn-split"></div>
+        <p class="nota" id="fn-nota"></p>
+      </section>
 
       <section class="card">
         <div class="cab"><h2>Faturamento, gasto e lucro por dia</h2>
@@ -613,7 +640,62 @@ function desenhar() {
   delta('d-lucro', 'lucro', true, (v) => brl.format(v)); delta('d-fat', 'faturamento', true, (v) => brl.format(v)); delta('d-gasto', 'gasto', null, (v) => brl.format(v));
   delta('d-vendas', 'aprovadas', true, (v) => num.format(v)); delta('d-roas', 'roas', true, (v) => dec.format(v)); delta('d-cpa', 'cpa', false, (v) => brl.format(v));
   metaCard(a);
-  grafico(); ranking(); produtos();
+  funil(); grafico(); ranking(); produtos();
+}
+
+function funil() {
+  const f = st.dados && st.dados.funil;
+  const box = $('fn'); if (!box) return;
+  if (!f || !f.atual) { box.innerHTML = '<p class="nota">Sem dados do funil para este período.</p>'; $('fn-split').innerHTML = ''; $('fn-tot').textContent = ''; $('fn-nota').textContent = ''; return; }
+  const a = f.atual, b = f.anterior || {};
+  const temB = (b.cliques || 0) > 0;
+  const etapas = [
+    { k: 'cliques', nome: 'Cliques' },
+    { k: 'vis_pagina', nome: 'Vis. página' },
+    { k: 'ics', nome: 'ICs' },
+    { k: 'iniciadas', nome: 'Vendas inic.' },
+    { k: 'aprovadas', nome: 'Vendas aprov.' },
+  ];
+  const topo = Math.max(a.cliques || 0, 1);
+  const pct = (x, y) => (y > 0 && x != null) ? (x / y) * 100 : null;
+  const fp = (v) => v == null ? '—' : (v < 10 ? dec.format(v) : num.format(Math.round(v))) + '%';
+  const cores = ['#5B8DEF', '#6F7FE8', '#8B6FDB', '#C08A2E', 'var(--ok)'];
+  // passagem com maior queda relativa vs período anterior (só quando cai)
+  const pas = [];
+  for (let i = 1; i < etapas.length; i++) {
+    const p = pct(a[etapas[i].k], a[etapas[i - 1].k]);
+    const q = temB ? pct(b[etapas[i].k], b[etapas[i - 1].k]) : null;
+    pas.push({ p, q, var: (p != null && q) ? ((p - q) / q) * 100 : null });
+  }
+  let pior = -1, piorV = -5;
+  pas.forEach((x, i) => { if (x.var != null && x.var < piorV) { piorV = x.var; pior = i; } });
+  let h = '';
+  etapas.forEach((e, i) => {
+    const v = a[e.k];
+    if (i > 0) {
+      const x = pas[i - 1];
+      let t = '↓ <b>' + fp(x.p) + '</b> passam';
+      if (x.q != null) {
+        const dpp = x.p - x.q;
+        const cls = Math.abs(dpp) < 0.05 ? '' : dpp > 0 ? 'bom' : 'ruim';
+        t += ' <span class="' + cls + '">' + (dpp > 0 ? '▲ +' : dpp < 0 ? '▼ −' : '') + dec.format(Math.abs(dpp)) + ' p.p.</span>';
+      }
+      if (i - 1 === pior) t += ' <span class="vaza">⚠️ maior piora</span>';
+      h += '<div class="fn-pas"><span></span><span class="tx">' + t + '</span></div>';
+    }
+    const w = v == null ? 0 : Math.max(0.6, (v / topo) * 100);
+    h += '<div class="fn-et"><span class="fn-nome">' + e.nome + '</span><div class="fn-trilho"><div class="fn-barra" style="width:' + w + '%;background:' + cores[i] + '"></div></div><span class="fn-num">' + (v == null ? '—' : num.format(v)) + '</span></div>';
+  });
+  box.innerHTML = h;
+  const conv = pct(a.aprovadas, a.cliques);
+  const convB = temB ? pct(b.aprovadas, b.cliques) : null;
+  const cpc = a.cliques ? a.gasto / a.cliques : null, cpcB = temB && b.cliques ? b.gasto / b.cliques : null;
+  $('fn-tot').innerHTML = 'Clique → venda <b>' + fp(conv) + '</b>' + (convB != null ? ' (antes ' + fp(convB) + ')' : '') + ' · CPC <b>' + R(cpc) + '</b>' + (cpcB != null ? ' (antes ' + R(cpcB) + ')' : '');
+  const tx = (ap, ini) => ini ? fp(pct(ap, ini)) : '—';
+  $('fn-split').innerHTML =
+    '<div>⚡ Pix<b>' + tx(a.apr_pix, a.ini_pix) + ' pagos</b>' + num.format(a.apr_pix || 0) + ' de ' + num.format(a.ini_pix || 0) + ' gerados' + (temB && b.ini_pix ? ' · antes ' + tx(b.apr_pix, b.ini_pix) : '') + '</div>' +
+    '<div>💳 Cartão<b>' + tx(a.apr_cartao, a.ini_cartao) + ' aprovados</b>' + num.format(a.apr_cartao || 0) + ' de ' + num.format(a.ini_cartao || 0) + ' tentativas' + (temB && b.ini_cartao ? ' · antes ' + tx(b.apr_cartao, b.ini_cartao) : '') + '</div>';
+  $('fn-nota').textContent = 'Cliques, Vis. página e ICs vêm do Meta (só tráfego pago). Vendas iniciadas = pessoas que geraram pedido na Kiwify (pix gerado ou cartão tentado), contando 1 por cliente e produto. Vendas aprovadas = pagas, no dia da aprovação (igual ao painel). As variações (p.p.) comparam com o período anterior de mesmo tamanho.';
 }
 
 function metaCard(a) {

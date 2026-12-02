@@ -1,5 +1,5 @@
 // Central de Controle · KC Cursos — service worker das notificações
-// v12 - decisoes do dia (beta)
+// v13 - funil de conversao
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 
 self.addEventListener('install', () => self.skipWaiting());
