@@ -1,4 +1,5 @@
 // Central de Controle · KC Cursos — service worker das notificações
+// v16 - aba funis
 // v15 - aba tarefas
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 

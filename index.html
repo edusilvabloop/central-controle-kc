@@ -284,6 +284,50 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .tf-item.feita .t{text-decoration:line-through;color:var(--mut)}
 .tf-vazio{text-align:center;color:var(--mut);font-size:14px;padding:18px 0}
 .nav button .badge.az{background:var(--gas)}
+
+/* ===== FUNIS ===== */
+.fn-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fn-card{text-align:left;background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:16px;display:grid;gap:6px;color:var(--ink);min-height:120px;align-content:start}
+.fn-card:hover{border-color:#2C3B4C}
+.fn-card b{font-size:16px;line-height:1.25}
+.fn-card .lbl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fn-card .fn-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:auto}
+.fn-vazio{border:1px dashed var(--ln);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+#fn-editor{position:relative;display:grid;gap:10px}
+.fn-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px}
+.fn-barra input{flex:1 1 220px;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);font:600 16px/1.2 inherit;padding:0 12px}
+.fn-barra select,.fn-painel select,.fn-painel input,.fn-painel textarea,.fn-info input,.fn-info textarea{min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);font:inherit;font-size:15px;padding:0 12px;width:100%}
+.fn-barra select{width:auto;min-width:120px;font-weight:600}
+.fn-painel textarea,.fn-info textarea{padding:10px 12px;min-height:84px;resize:vertical}
+.fn-acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fn-acoes .acao{padding:0 12px;min-height:44px}
+#fn-status{min-width:70px}
+.fn-info{display:grid;gap:10px}
+.fn-info label,.fn-painel label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.fn-palco{position:relative;height:calc(100vh - 250px);height:calc(100dvh - 250px);min-height:440px;overflow:hidden;border:1px solid var(--ln);border-radius:16px;background-color:var(--p2);background-image:radial-gradient(#1C2632 1.2px,transparent 1.2px);background-size:22px 22px;touch-action:none;cursor:grab}
+.fn-palco.arrastando{cursor:grabbing}
+.fn-mundo{position:absolute;left:0;top:0;transform-origin:0 0}
+#fn-svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+#fn-svg .hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+#fn-svg .lin{fill:none;stroke-width:2;pointer-events:none}
+#fn-svg .lin.sel{stroke-width:3.5}
+#fn-svg text{font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--p2);stroke-width:5px;pointer-events:none}
+.fn-no{position:absolute;width:184px;background:var(--p);border:1px solid var(--ln);border-top:4px solid var(--c);border-radius:12px;padding:9px 11px 10px;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 6px 18px rgba(0,0,0,.35);touch-action:none}
+.fn-no.sel{outline:2px solid var(--c);outline-offset:2px}
+.fn-no .t{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.fn-no .n{font-size:14.5px;font-weight:650;line-height:1.25;margin-top:3px;word-break:break-word}
+.fn-no .p{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--c);background:rgba(255,255,255,.04);border-radius:8px;padding:2px 7px}
+.fn-no .u{display:block;margin-top:5px;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fn-no .x{display:block;margin-top:4px;font-size:12px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fn-no.nota{background:rgba(245,184,61,.10);border-color:rgba(245,184,61,.35)}
+.fn-pino{position:absolute;right:-11px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--p);border:2px solid var(--c);cursor:crosshair;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--c)}
+.fn-pino::after{content:'';position:absolute;inset:-10px}
+.fn-legenda{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);pointer-events:none;background:rgba(13,19,26,.88);border:1px solid var(--ln);border-radius:10px;padding:6px 10px}
+.fn-legenda i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.fn-painel{position:absolute;right:12px;top:76px;width:320px;max-height:calc(100% - 90px);overflow:auto;display:grid;gap:10px;z-index:3;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.fn-painel .lin2{display:flex;gap:8px}
+.fn-painel .lin2>*{flex:1}
+@media(max-width:760px){.fn-acoes .tx,#fn-status:empty{display:none}.fn-barra input{flex-basis:calc(100% - 60px)}.fn-acoes{width:100%}.fn-acoes select{flex:1}.fn-painel{position:fixed;left:8px;right:8px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 76px);width:auto;max-height:60vh}.fn-palco{height:calc(100dvh - 300px)}}
 </style>
 </head>
 <body>
@@ -466,6 +510,47 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 
   <!-- RECUPERAR -->
 
+  <!-- FUNIS -->
+  <section id="tela-funis" hidden>
+    <div id="fn-lista-tela" style="display:grid;gap:14px">
+      <section class="card">
+        <div class="cab"><h2>🧭 Funis</h2><button class="acao verde" id="fn-novo" type="button" style="padding:0 16px">+ Novo funil</button></div>
+        <div class="pills" role="tablist" id="fn-abas" style="margin-top:12px">
+          <button class="tab" type="button" role="tab" data-a="meu" aria-selected="true">Meus funis</button>
+          <button class="tab" type="button" role="tab" data-a="concorrente" aria-selected="false">Concorrentes</button>
+        </div>
+        <p class="lbl" id="fn-dica" style="margin:10px 0 0"></p>
+        <p class="aviso erro" id="fn-erro" style="margin-top:10px" hidden></p>
+      </section>
+      <div class="fn-grade" id="fn-grade"></div>
+    </div>
+    <div id="fn-editor" hidden>
+      <div class="fn-barra card">
+        <button class="ic" id="fn-voltar" type="button" aria-label="Voltar para a lista">←</button>
+        <input id="fn-nome" maxlength="120" aria-label="Nome do funil" placeholder="Nome do funil">
+        <span class="lbl" id="fn-status" aria-live="polite"></span>
+        <div class="fn-acoes">
+          <select id="fn-add" aria-label="Adicionar etapa"></select>
+          <button class="ic" id="fn-zmenos" type="button" aria-label="Diminuir zoom">−</button>
+          <button class="ic" id="fn-zmais" type="button" aria-label="Aumentar zoom">+</button>
+          <button class="ic" id="fn-ajustar" type="button" aria-label="Ajustar à tela" title="Ajustar à tela">⤢</button>
+          <button class="acao" id="fn-info-btn" type="button" aria-expanded="false" aria-label="Detalhes">ℹ︎<span class="tx"> Detalhes</span></button>
+          <button class="acao" id="fn-modelo" type="button" aria-label="Usar como modelo">⧉<span class="tx"> Usar como modelo</span></button>
+          <button class="acao perigo" id="fn-apagar" type="button" aria-label="Apagar funil">🗑<span class="tx"> Apagar funil</span></button>
+        </div>
+      </div>
+      <div class="fn-info card" id="fn-info" hidden>
+        <label>Resumo do funil<textarea id="fn-desc" maxlength="2000" placeholder="Produto, preço da frente, o que tem de diferente…"></textarea></label>
+        <label>Origem (link da Biblioteca de Anúncios, domínio, observações)<input id="fn-origem" maxlength="500" placeholder="https://www.facebook.com/ads/library/?…"></label>
+      </div>
+      <div class="fn-palco" id="fn-palco">
+        <div class="fn-mundo" id="fn-mundo"><svg id="fn-svg" xmlns="http://www.w3.org/2000/svg"></svg><div id="fn-nos"></div></div>
+        <div class="fn-legenda"><span><i style="border-color:#E9EEF4"></i>segue / comprou</span><span><i style="border-color:#F04438"></i>recusou</span><span><i style="border-color:#8B98A9;border-top-style:dashed"></i>deduzida</span><span>Arraste o ● de uma etapa até outra para ligar · toque numa etapa ou seta para editar</span></div>
+      </div>
+      <div class="fn-painel card" id="fn-painel" hidden></div>
+    </div>
+  </section>
+
   <!-- TAREFAS -->
   <section id="tela-tarefas" hidden>
     <div style="display:grid;gap:14px" id="tf-wrap">
@@ -588,6 +673,7 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
   <button type="button" data-tela="tarefas"><i>✅</i>Tarefas<span class="badge az" id="tf-badge" hidden></span></button>
   <button type="button" data-tela="decisoes"><i>🧠</i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
   <button type="button" data-tela="recuperar"><i>💸</i>Recuperar</button>
+  <button type="button" data-tela="funis"><i>🧭</i>Funis</button>
   <button type="button" data-tela="notif"><i>🔔</i>Avisos</button>
 </nav>
 
@@ -619,6 +705,7 @@ function tela(nome) {
   $('tela-recuperar').hidden = nome !== 'recuperar';
   $('tela-decisoes').hidden = nome !== 'decisoes';
   $('tela-tarefas').hidden = nome !== 'tarefas';
+  $('tela-funis').hidden = nome !== 'funis';
   $('nav').hidden = nome === 'entrar';
   document.querySelectorAll('.nav button').forEach((b) => { if (b.dataset.tela === nome) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
@@ -1159,8 +1246,8 @@ marcarGrupo();
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { st.nivel = t.dataset.nivel; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t ? 'true' : 'false')); ranking(); }));
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
-$('recarregar').addEventListener('click', () => { if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
-document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); }));
+$('recarregar').addEventListener('click', () => { if (!$('tela-funis').hidden) { if (!fn.atual) fnCarregar(); } else if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
+document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); if (b.dataset.tela === 'funis' && !fn.atual) fnCarregar(); }));
 new ResizeObserver(() => { if (!$('tela-painel').hidden) grafico(); }).observe($('grafico'));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); if (!$('tela-tarefas').hidden) tfCarregar(); });
 setInterval(() => { if (document.visibilityState === 'visible' && st.codigo && !$('tela-painel').hidden) carregar(); }, 120000);
@@ -1431,6 +1518,322 @@ async function rcMarcar(i, situacao, silencioso) {
 document.querySelectorAll('#rc-filtro .pill').forEach((b) => b.addEventListener('click', () => { rc.filtro = b.dataset.f; rcDesenhar(); }));
 document.querySelectorAll('#rc-tipo .pill').forEach((b) => b.addEventListener('click', () => { rc.tipo = b.dataset.t; rcDesenhar(); }));
 $('rc-dias').addEventListener('change', (e) => { rc.dias = Number(e.target.value); rcCarregar(); });
+
+
+// ===== FUNIS: meus funis e concorrentes (mapa visual) =====
+const FN_TIPOS = {
+  trafego: { ic: '📣', nome: 'Tráfego / anúncio', cor: '#F59E0B' },
+  pagina: { ic: '📄', nome: 'Página / LP', cor: '#94A3B8' },
+  vsl: { ic: '🎬', nome: 'VSL / aula', cor: '#94A3B8' },
+  quiz: { ic: '❓', nome: 'Quiz', cor: '#94A3B8' },
+  evento: { ic: '📅', nome: 'Evento / aula ao vivo', cor: '#94A3B8' },
+  checkout: { ic: '🛒', nome: 'Checkout', cor: '#22C55E' },
+  bump: { ic: '➕', nome: 'Order bump', cor: '#14B8A6' },
+  upsell: { ic: '⬆️', nome: 'Upsell', cor: '#5B8DEF' },
+  downsell: { ic: '⬇️', nome: 'Downsell', cor: '#A78BFA' },
+  obrigado: { ic: '🎉', nome: 'Obrigado', cor: '#E9EEF4' },
+  whatsapp: { ic: '💬', nome: 'WhatsApp', cor: '#25D366' },
+  email: { ic: '✉️', nome: 'E-mail', cor: '#F472B6' },
+  nota: { ic: '📝', nome: 'Nota', cor: '#F5B83D' },
+};
+const FN_LIG = { sim: { nome: 'Segue / comprou', cor: '#E9EEF4' }, nao: { nome: 'Recusou', cor: '#F04438' }, talvez: { nome: 'Deduzida', cor: '#8B98A9', dash: true } };
+const fn = { lista: [], aba: 'meu', atual: null, sel: null, selLig: null, z: 1, px: 40, py: 40, timer: null, salvando: false, denovo: false };
+const fnEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const fnId = () => Math.random().toString(36).slice(2, 9);
+const fnNo = (id) => fn.atual && fn.atual.dados.etapas.find((e) => e.id === id);
+
+{
+  const s = $('fn-add');
+  s.append(new Option('+ Etapa', ''));
+  for (const [k, t] of Object.entries(FN_TIPOS)) s.append(new Option(t.ic + ' ' + t.nome, k));
+}
+
+async function fnCarregar() {
+  if (!st.codigo) return;
+  try {
+    const d = await chamar('funis', { codigo: st.codigo, acao: 'listar' });
+    fn.lista = d.funis || []; $('fn-erro').hidden = true;
+  } catch (e) { $('fn-erro').textContent = 'Não carregou os funis: ' + e.message; $('fn-erro').hidden = false; }
+  fnListaDesenhar();
+}
+function fnListaDesenhar() {
+  document.querySelectorAll('#fn-abas .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.a === fn.aba)));
+  $('fn-novo').textContent = fn.aba === 'meu' ? '+ Novo funil' : '+ Novo concorrente';
+  $('fn-dica').textContent = fn.aba === 'meu'
+    ? 'Monte os funis da KC: arraste etapas, ligue com setas e anote preço e link de cada página.'
+    : 'Funis dos concorrentes que estamos analisando. Use “Usar como modelo” para copiar um deles para Meus funis.';
+  const G = $('fn-grade'); G.textContent = '';
+  const itens = fn.lista.filter((f) => f.tipo === fn.aba);
+  if (!itens.length) { G.append(fnEl('div', 'fn-vazio', fn.aba === 'meu' ? 'Nenhum funil ainda. Toque em “+ Novo funil”.' : 'Nenhum concorrente ainda.')); return; }
+  for (const f of itens) {
+    const c = fnEl('button', 'fn-card'); c.type = 'button';
+    c.append(fnEl('b', '', f.nome));
+    if (f.descricao) c.append(fnEl('span', 'lbl', f.descricao));
+    const m = fnEl('div', 'fn-meta');
+    m.append(fnEl('span', '', f.etapas + ' etapas'), fnEl('span', '', 'atualizado ' + new Date(f.atualizado_em).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })));
+    c.append(m);
+    c.addEventListener('click', () => fnAbrir(f.id));
+    G.append(c);
+  }
+}
+document.querySelectorAll('#fn-abas .tab').forEach((b) => b.addEventListener('click', () => { fn.aba = b.dataset.a; fnListaDesenhar(); }));
+
+async function fnAbrir(id) {
+  try {
+    const d = await chamar('funis', { codigo: st.codigo, acao: 'abrir', id });
+    fnEditar(d.funil);
+  } catch (e) { $('fn-erro').textContent = 'Não abriu: ' + e.message; $('fn-erro').hidden = false; }
+}
+function fnEditar(f) {
+  f.dados = f.dados || {}; f.dados.etapas = f.dados.etapas || []; f.dados.ligacoes = f.dados.ligacoes || [];
+  fn.atual = f; fn.sel = null; fn.selLig = null;
+  $('fn-lista-tela').hidden = true; $('fn-editor').hidden = false;
+  $('fn-nome').value = f.nome || ''; $('fn-desc').value = f.descricao || ''; $('fn-origem').value = f.origem || '';
+  $('fn-modelo').hidden = f.tipo !== 'concorrente';
+  $('fn-info').hidden = true; $('fn-info-btn').setAttribute('aria-expanded', String(!$('fn-info').hidden));
+  $('fn-status').textContent = '';
+  $('fn-painel').hidden = true;
+  fnRender(); requestAnimationFrame(fnAjustar);
+}
+function fnFechar() {
+  if (fn.timer) { clearTimeout(fn.timer); fnSalvar(); }
+  fn.atual = null; $('fn-editor').hidden = true; $('fn-lista-tela').hidden = false; fnCarregar();
+}
+$('fn-voltar').addEventListener('click', fnFechar);
+$('fn-novo').addEventListener('click', async () => {
+  const tipo = fn.aba;
+  const f = { tipo, nome: tipo === 'meu' ? 'Novo funil' : 'Novo concorrente', descricao: '', origem: '', dados: { etapas: [
+    { id: fnId(), tipo: 'trafego', x: 0, y: 40, titulo: 'Anúncios Meta' },
+    { id: fnId(), tipo: 'pagina', x: 260, y: 40, titulo: 'Página de vendas' },
+    { id: fnId(), tipo: 'checkout', x: 520, y: 40, titulo: 'Checkout', preco: 'R$ ' },
+  ], ligacoes: [] } };
+  f.dados.ligacoes = [{ id: fnId(), de: f.dados.etapas[0].id, para: f.dados.etapas[1].id, tipo: 'sim' }, { id: fnId(), de: f.dados.etapas[1].id, para: f.dados.etapas[2].id, tipo: 'sim' }];
+  try { const d = await chamar('funis', { codigo: st.codigo, acao: 'salvar', funil: f }); f.id = d.funil.id; fnEditar(f); $('fn-nome').select(); }
+  catch (e) { $('fn-erro').textContent = 'Não criou: ' + e.message; $('fn-erro').hidden = false; }
+});
+
+function fnMudou() {
+  $('fn-status').textContent = 'Editando…';
+  clearTimeout(fn.timer); fn.timer = setTimeout(fnSalvar, 1000);
+}
+async function fnSalvar() {
+  fn.timer = null;
+  const f = fn.atual; if (!f) return;
+  if (fn.salvando) { fn.denovo = true; return; }
+  fn.salvando = true; $('fn-status').textContent = 'Salvando…';
+  try { await chamar('funis', { codigo: st.codigo, acao: 'salvar', funil: { id: f.id, tipo: f.tipo, nome: f.nome || 'Sem nome', descricao: f.descricao, origem: f.origem, dados: f.dados } }); if (fn.atual === f) $('fn-status').textContent = 'Salvo ✓'; }
+  catch (e) { $('fn-status').textContent = '⚠️ Não salvou: ' + e.message; }
+  fn.salvando = false;
+  if (fn.denovo) { fn.denovo = false; fnSalvar(); }
+}
+$('fn-nome').addEventListener('input', (e) => { fn.atual.nome = e.target.value; fnMudou(); });
+$('fn-desc').addEventListener('input', (e) => { fn.atual.descricao = e.target.value; fnMudou(); });
+$('fn-origem').addEventListener('input', (e) => { fn.atual.origem = e.target.value; fnMudou(); });
+$('fn-info-btn').addEventListener('click', () => { $('fn-info').hidden = !$('fn-info').hidden; $('fn-info-btn').setAttribute('aria-expanded', String(!$('fn-info').hidden)); });
+$('fn-apagar').addEventListener('click', async () => {
+  if (!confirm('Apagar o funil “' + fn.atual.nome + '”? Não dá para desfazer.')) return;
+  try { await chamar('funis', { codigo: st.codigo, acao: 'apagar', id: fn.atual.id }); clearTimeout(fn.timer); fn.timer = null; fn.atual = null; $('fn-editor').hidden = true; $('fn-lista-tela').hidden = false; fnCarregar(); }
+  catch (e) { $('fn-status').textContent = '⚠️ Não apagou: ' + e.message; }
+});
+$('fn-modelo').addEventListener('click', async () => {
+  try { const d = await chamar('funis', { codigo: st.codigo, acao: 'copiar', id: fn.atual.id, tipo: 'meu' }); fn.aba = 'meu'; await fnAbrir(d.funil.id); $('fn-status').textContent = 'Cópia criada em Meus funis'; }
+  catch (e) { $('fn-status').textContent = '⚠️ ' + e.message; }
+});
+$('fn-add').addEventListener('change', (e) => {
+  const tipo = e.target.value; e.target.value = ''; if (!tipo) return;
+  const r = $('fn-palco').getBoundingClientRect();
+  const x = (r.width / 2 - fn.px) / fn.z - 92, y = (r.height / 2 - fn.py) / fn.z - 40;
+  const no = { id: fnId(), tipo, x: Math.round(x), y: Math.round(y), titulo: FN_TIPOS[tipo].nome };
+  if (['checkout', 'bump', 'upsell', 'downsell'].includes(tipo)) no.preco = 'R$ ';
+  if (fn.sel && fnNo(fn.sel)) { const s = fnNo(fn.sel); no.x = s.x + 250; no.y = s.y; fn.atual.dados.ligacoes.push({ id: fnId(), de: s.id, para: no.id, tipo: 'sim' }); }
+  fn.atual.dados.etapas.push(no); fnRender(); fnSelecionar(no.id); fnMudou();
+});
+
+// ----- desenho -----
+function fnTransform() { $('fn-mundo').style.transform = 'translate(' + fn.px + 'px,' + fn.py + 'px) scale(' + fn.z + ')'; }
+function fnRender() {
+  const N = $('fn-nos'); N.textContent = '';
+  for (const e of fn.atual.dados.etapas) {
+    const t = FN_TIPOS[e.tipo] || FN_TIPOS.pagina;
+    const d = fnEl('div', 'fn-no' + (e.tipo === 'nota' ? ' nota' : '') + (fn.sel === e.id ? ' sel' : ''));
+    d.dataset.id = e.id; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.style.setProperty('--c', t.cor);
+    const tt = fnEl('div', 't'); tt.append(fnEl('span', '', t.ic), fnEl('span', '', t.nome)); d.append(tt);
+    d.append(fnEl('div', 'n', e.titulo || '(sem título)'));
+    if (e.preco && e.preco.trim() !== 'R$') d.append(fnEl('span', 'p', e.preco));
+    if (e.url) d.append(fnEl('span', 'u', e.url.replace(/^https?:\/\/(www\.)?/, '')));
+    if (e.nota) d.append(fnEl('span', 'x', e.nota));
+    if (e.tipo !== 'nota') { const p = fnEl('div', 'fn-pino', '+'); p.dataset.pino = e.id; p.title = 'Arraste até outra etapa para ligar'; d.append(p); }
+    N.append(d);
+  }
+  fnTransform(); fnArestas();
+}
+function fnCaixa(id) { const e = fnNo(id); const d = document.querySelector('.fn-no[data-id="' + id + '"]'); return e && { x: e.x, y: e.y, w: d ? d.offsetWidth : 184, h: d ? d.offsetHeight : 80 }; }
+function fnCaminho(a, b) {
+  const ax = a.x + a.w, ay = a.y + a.h / 2, bx = b.x, by = b.y + b.h / 2;
+  if (bx - ax < 30 && (b.y > a.y + a.h || b.y + b.h < a.y)) {
+    const desce = b.y > a.y;
+    const sx = a.x + a.w / 2, sy = desce ? a.y + a.h : a.y, tx = b.x + b.w / 2, ty = desce ? b.y : b.y + b.h;
+    const k = Math.max(30, Math.abs(ty - sy) / 2) * (desce ? 1 : -1);
+    return { d: 'M' + sx + ' ' + sy + ' C' + sx + ' ' + (sy + k) + ' ' + tx + ' ' + (ty - k) + ' ' + tx + ' ' + ty, mx: (sx + tx) / 2, my: (sy + ty) / 2 };
+  }
+  const k = Math.max(50, Math.abs(bx - ax) / 2);
+  return { d: 'M' + ax + ' ' + ay + ' C' + (ax + k) + ' ' + ay + ' ' + (bx - k) + ' ' + by + ' ' + bx + ' ' + by, mx: (ax + bx) / 2, my: (ay + by) / 2 };
+}
+function fnArestas(temp) {
+  const S = $('fn-svg'); const NS = 'http://www.w3.org/2000/svg';
+  S.textContent = '';
+  const defs = document.createElementNS(NS, 'defs');
+  for (const [k, v] of Object.entries(FN_LIG)) {
+    const m = document.createElementNS(NS, 'marker');
+    m.setAttribute('id', 'fn-seta-' + k); m.setAttribute('viewBox', '0 0 10 10'); m.setAttribute('refX', '9'); m.setAttribute('refY', '5');
+    m.setAttribute('markerWidth', '7'); m.setAttribute('markerHeight', '7'); m.setAttribute('orient', 'auto-start-reverse');
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M0 0 L10 5 L0 10 z'); p.setAttribute('fill', v.cor); m.append(p); defs.append(m);
+  }
+  S.append(defs);
+  for (const l of fn.atual.dados.ligacoes) {
+    const a = fnCaixa(l.de), b = fnCaixa(l.para); if (!a || !b) continue;
+    const c = fnCaminho(a, b); const t = FN_LIG[l.tipo] || FN_LIG.sim;
+    const lin = document.createElementNS(NS, 'path'); lin.setAttribute('d', c.d); lin.setAttribute('class', 'lin' + (fn.selLig === l.id ? ' sel' : ''));
+    lin.setAttribute('stroke', t.cor); lin.setAttribute('marker-end', 'url(#fn-seta-' + (l.tipo || 'sim') + ')'); if (t.dash) lin.setAttribute('stroke-dasharray', '6 5');
+    const hit = document.createElementNS(NS, 'path'); hit.setAttribute('d', c.d); hit.setAttribute('class', 'hit'); hit.dataset.lig = l.id;
+    S.append(lin, hit);
+    if (l.rotulo) { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', c.mx); tx.setAttribute('y', c.my - 6); tx.setAttribute('text-anchor', 'middle'); tx.textContent = l.rotulo; S.append(tx); }
+  }
+  if (temp) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', temp); p.setAttribute('class', 'lin'); p.setAttribute('stroke', '#5B8DEF'); p.setAttribute('stroke-dasharray', '4 4'); S.append(p); }
+}
+function fnAjustar() {
+  const et = fn.atual && fn.atual.dados.etapas; const r = $('fn-palco').getBoundingClientRect();
+  if (!et || !et.length) { fn.z = 1; fn.px = 40; fn.py = 40; fnTransform(); return; }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const e of et) { const c = fnCaixa(e.id); x0 = Math.min(x0, c.x); y0 = Math.min(y0, c.y); x1 = Math.max(x1, c.x + c.w); y1 = Math.max(y1, c.y + c.h); }
+  const m = 32; fn.z = Math.max(0.55, Math.min(1.1, (r.width - 2 * m) / (x1 - x0), (r.height - 2 * m - 30) / (y1 - y0)));
+  const larg = (x1 - x0) * fn.z; fn.px = (larg < r.width - 2 * m ? (r.width - larg) / 2 : m) - x0 * fn.z; fn.py = m - y0 * fn.z; fnTransform();
+}
+function fnZoom(f, cx, cy) {
+  const r = $('fn-palco').getBoundingClientRect(); if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+  const z = Math.max(0.2, Math.min(2.5, fn.z * f)); const k = z / fn.z;
+  fn.px = cx - (cx - fn.px) * k; fn.py = cy - (cy - fn.py) * k; fn.z = z; fnTransform();
+}
+$('fn-zmais').addEventListener('click', () => fnZoom(1.2));
+$('fn-zmenos').addEventListener('click', () => fnZoom(1 / 1.2));
+$('fn-ajustar').addEventListener('click', fnAjustar);
+
+// ----- interação no palco -----
+const fnPt = new Map(); let fnGesto = null;
+function fnMundoXY(ev) { const r = $('fn-palco').getBoundingClientRect(); return { x: (ev.clientX - r.left - fn.px) / fn.z, y: (ev.clientY - r.top - fn.py) / fn.z, sx: ev.clientX - r.left, sy: ev.clientY - r.top }; }
+$('fn-palco').addEventListener('pointerdown', (ev) => {
+  if (ev.button > 0) return;
+  fnPt.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  $('fn-palco').setPointerCapture(ev.pointerId);
+  if (fnPt.size === 2) { const [a, b] = [...fnPt.values()]; fnGesto = { tipo: 'pinca', dist: Math.hypot(a.x - b.x, a.y - b.y), z: fn.z }; return; }
+  const pino = ev.target.closest('.fn-pino'); const no = ev.target.closest('.fn-no'); const hit = ev.target.closest('.hit');
+  const p = fnMundoXY(ev);
+  if (pino) fnGesto = { tipo: 'ligar', de: pino.dataset.pino };
+  else if (no) { const e = fnNo(no.dataset.id); fnGesto = { tipo: 'mover', id: e.id, dx: p.x - e.x, dy: p.y - e.y, moveu: false, x0: ev.clientX, y0: ev.clientY }; }
+  else if (hit) fnGesto = { tipo: 'lig', id: hit.dataset.lig };
+  else { fnGesto = { tipo: 'pan', x0: ev.clientX, y0: ev.clientY, px: fn.px, py: fn.py, moveu: false }; $('fn-palco').classList.add('arrastando'); }
+});
+$('fn-palco').addEventListener('pointermove', (ev) => {
+  if (!fnPt.has(ev.pointerId)) return;
+  fnPt.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  const g = fnGesto; if (!g) return;
+  if (g.tipo === 'pinca' && fnPt.size === 2) {
+    const [a, b] = [...fnPt.values()]; const r = $('fn-palco').getBoundingClientRect();
+    fnZoom((g.z * Math.hypot(a.x - b.x, a.y - b.y) / g.dist) / fn.z, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); return;
+  }
+  const p = fnMundoXY(ev);
+  if (g.tipo === 'mover') {
+    if (!g.moveu && Math.hypot(ev.clientX - g.x0, ev.clientY - g.y0) < 5) return;
+    g.moveu = true; const e = fnNo(g.id); e.x = Math.round(p.x - g.dx); e.y = Math.round(p.y - g.dy);
+    const d = document.querySelector('.fn-no[data-id="' + g.id + '"]'); d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; fnArestas();
+  } else if (g.tipo === 'pan') {
+    if (Math.hypot(ev.clientX - g.x0, ev.clientY - g.y0) > 4) g.moveu = true;
+    fn.px = g.px + ev.clientX - g.x0; fn.py = g.py + ev.clientY - g.y0; fnTransform();
+  } else if (g.tipo === 'ligar') {
+    const a = fnCaixa(g.de); const ax = a.x + a.w, ay = a.y + a.h / 2; const k = Math.max(40, Math.abs(p.x - ax) / 2);
+    fnArestas('M' + ax + ' ' + ay + ' C' + (ax + k) + ' ' + ay + ' ' + (p.x - k) + ' ' + p.y + ' ' + p.x + ' ' + p.y);
+  }
+});
+function fnSolta(ev) {
+  if (!fnPt.has(ev.pointerId)) return;
+  fnPt.delete(ev.pointerId);
+  const g = fnGesto; $('fn-palco').classList.remove('arrastando');
+  if (fnPt.size) { if (g && g.tipo === 'pinca') fnGesto = null; return; }
+  fnGesto = null; if (!g) return;
+  if (g.tipo === 'mover') { if (g.moveu) fnMudou(); else fnSelecionar(g.id); }
+  else if (g.tipo === 'pan') { if (!g.moveu) fnSelecionar(null); }
+  else if (g.tipo === 'lig') fnSelecionarLig(g.id);
+  else if (g.tipo === 'ligar') {
+    const alvo = document.elementFromPoint(ev.clientX, ev.clientY); const no = alvo && alvo.closest('.fn-no');
+    if (no && no.dataset.id !== g.de && !fn.atual.dados.ligacoes.some((l) => l.de === g.de && l.para === no.dataset.id)) {
+      const l = { id: fnId(), de: g.de, para: no.dataset.id, tipo: 'sim' }; fn.atual.dados.ligacoes.push(l); fnArestas(); fnSelecionarLig(l.id); fnMudou();
+    } else fnArestas();
+  }
+}
+$('fn-palco').addEventListener('pointerup', fnSolta);
+$('fn-palco').addEventListener('pointercancel', fnSolta);
+$('fn-palco').addEventListener('wheel', (ev) => {
+  ev.preventDefault(); const r = $('fn-palco').getBoundingClientRect();
+  if (ev.ctrlKey || ev.metaKey) fnZoom(Math.exp(-ev.deltaY * 0.01), ev.clientX - r.left, ev.clientY - r.top);
+  else { fn.px -= ev.deltaX; fn.py -= ev.deltaY; fnTransform(); }
+}, { passive: false });
+document.addEventListener('keydown', (ev) => {
+  if (!fn.atual || $('fn-editor').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if ((ev.key === 'Delete' || ev.key === 'Backspace') && (fn.sel || fn.selLig)) { ev.preventDefault(); fn.sel ? fnApagarNo(fn.sel) : fnApagarLig(fn.selLig); }
+  if (ev.key === 'Escape') fnSelecionar(null);
+});
+
+// ----- painel de edição -----
+function fnCampo(rotulo, el) { const l = fnEl('label', '', rotulo); l.append(el); return l; }
+function fnSelecionar(id) {
+  fn.sel = id; fn.selLig = null;
+  document.querySelectorAll('.fn-no').forEach((d) => d.classList.toggle('sel', d.dataset.id === id));
+  fnArestas();
+  const P = $('fn-painel'); P.textContent = '';
+  const e = id && fnNo(id); if (!e) { P.hidden = true; return; }
+  P.hidden = false;
+  const cab = fnEl('div', 'cab'); cab.append(fnEl('h2', '', 'Editar etapa')); const fx = fnEl('button', 'ic', '✕'); fx.type = 'button'; fx.setAttribute('aria-label', 'Fechar'); fx.addEventListener('click', () => fnSelecionar(null)); cab.append(fx); P.append(cab);
+  const tipo = document.createElement('select'); for (const [k, t] of Object.entries(FN_TIPOS)) tipo.append(new Option(t.ic + ' ' + t.nome, k)); tipo.value = e.tipo;
+  tipo.addEventListener('change', () => { e.tipo = tipo.value; fnRender(); fnMudou(); });
+  const tit = document.createElement('input'); tit.maxLength = 160; tit.value = e.titulo || ''; tit.addEventListener('input', () => { e.titulo = tit.value; fnAtualizaNo(e); });
+  const pre = document.createElement('input'); pre.maxLength = 80; pre.value = e.preco || ''; pre.placeholder = 'R$ 297 ou 12x R$ 30,72'; pre.addEventListener('input', () => { e.preco = pre.value; fnAtualizaNo(e); });
+  const url = document.createElement('input'); url.type = 'url'; url.maxLength = 500; url.value = e.url || ''; url.placeholder = 'https://…'; url.addEventListener('input', () => { e.url = url.value.trim(); fnAtualizaNo(e); });
+  const nota = document.createElement('textarea'); nota.maxLength = 1500; nota.value = e.nota || ''; nota.placeholder = 'Gancho, promessa, bônus, o que chamou atenção…'; nota.addEventListener('input', () => { e.nota = nota.value; fnAtualizaNo(e); });
+  P.append(fnCampo('Tipo', tipo), fnCampo('Título', tit), fnCampo('Preço', pre), fnCampo('Link da página', url), fnCampo('Anotações', nota));
+  const bts = fnEl('div', 'lin2');
+  const ab = fnEl('button', 'acao', '↗ Abrir link'); ab.type = 'button'; ab.addEventListener('click', () => { if (/^https?:\/\//.test(e.url || '')) window.open(e.url, '_blank', 'noopener'); });
+  const du = fnEl('button', 'acao', '⧉ Duplicar'); du.type = 'button'; du.addEventListener('click', () => { const n = Object.assign({}, e, { id: fnId(), x: e.x + 30, y: e.y + 30 }); fn.atual.dados.etapas.push(n); fnRender(); fnSelecionar(n.id); fnMudou(); });
+  bts.append(ab, du); P.append(bts);
+  const ap = fnEl('button', 'acao perigo', 'Apagar etapa'); ap.type = 'button'; ap.addEventListener('click', () => fnApagarNo(e.id)); P.append(ap);
+}
+function fnAtualizaNo(e) {
+  const sel = fn.sel; fnRender(); fn.sel = sel;
+  document.querySelectorAll('.fn-no').forEach((d) => d.classList.toggle('sel', d.dataset.id === sel)); fnMudou();
+}
+function fnApagarNo(id) {
+  const D = fn.atual.dados; D.etapas = D.etapas.filter((e) => e.id !== id); D.ligacoes = D.ligacoes.filter((l) => l.de !== id && l.para !== id);
+  fn.sel = null; $('fn-painel').hidden = true; fnRender(); fnMudou();
+}
+function fnSelecionarLig(id) {
+  fn.selLig = id; fn.sel = null;
+  document.querySelectorAll('.fn-no').forEach((d) => d.classList.remove('sel'));
+  fnArestas();
+  const P = $('fn-painel'); P.textContent = '';
+  const l = fn.atual.dados.ligacoes.find((x) => x.id === id); if (!l) { P.hidden = true; return; }
+  P.hidden = false;
+  const de = fnNo(l.de), para = fnNo(l.para);
+  const cab = fnEl('div', 'cab'); cab.append(fnEl('h2', '', 'Editar seta')); const fx = fnEl('button', 'ic', '✕'); fx.type = 'button'; fx.setAttribute('aria-label', 'Fechar'); fx.addEventListener('click', () => fnSelecionar(null)); cab.append(fx); P.append(cab);
+  P.append(fnEl('p', 'lbl', (de ? de.titulo : '?') + ' → ' + (para ? para.titulo : '?')));
+  const tipo = document.createElement('select'); for (const [k, t] of Object.entries(FN_LIG)) tipo.append(new Option(t.nome, k)); tipo.value = l.tipo || 'sim';
+  tipo.addEventListener('change', () => { l.tipo = tipo.value; fnArestas(); fnMudou(); });
+  const rot = document.createElement('input'); rot.maxLength = 60; rot.value = l.rotulo || ''; rot.placeholder = 'Ex.: comprou, recusou, 15 min depois'; rot.addEventListener('input', () => { l.rotulo = rot.value; fnArestas(); fnMudou(); });
+  P.append(fnCampo('Tipo de caminho', tipo), fnCampo('Texto na seta', rot));
+  const inv = fnEl('button', 'acao', '⇄ Inverter direção'); inv.type = 'button'; inv.addEventListener('click', () => { [l.de, l.para] = [l.para, l.de]; fnSelecionarLig(l.id); fnMudou(); });
+  const ap = fnEl('button', 'acao perigo', 'Apagar seta'); ap.type = 'button'; ap.addEventListener('click', () => fnApagarLig(l.id));
+  P.append(inv, ap);
+}
+function fnApagarLig(id) { fn.atual.dados.ligacoes = fn.atual.dados.ligacoes.filter((l) => l.id !== id); fn.selLig = null; $('fn-painel').hidden = true; fnArestas(); fnMudou(); }
+window.addEventListener('resize', () => { if (fn.atual && !$('fn-editor').hidden) fnArestas(); });
 
 // Início
 marcarPeriodo();
