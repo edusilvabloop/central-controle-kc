@@ -359,6 +359,18 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .fl-met span{display:block;color:var(--mut);font-size:11.5px}
 .fl-met b{font-size:15px}
 @media (max-width:560px){.fl-met{grid-template-columns:repeat(3,1fr)}}
+
+.sel-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+.sel-bar .lbl{margin-right:2px}
+.sel-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:#1d2a3a;border:1px solid #3B82F6;color:#fff;border-radius:99px;padding:5px 6px 5px 11px;min-height:34px}
+.sel-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.sel-chip button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;width:24px;height:24px;font-size:13px;line-height:1;flex:none}
+.sel-seta{color:var(--mut)}
+.ck{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid var(--mut);margin-right:8px;vertical-align:-5px;background:none;color:#fff;font-size:13px;font-weight:800;flex:none;padding:0}
+.ck.on{background:#3B82F6;border-color:#3B82F6}
+.ck-hit{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin:-9px 0 -9px -9px;border:0;background:none;padding:0}
+tr.sel-on td{background:rgba(59,130,246,.10)}
+.tab small{display:block;font-size:10.5px;color:var(--mut);font-weight:400}
 </style>
 </head>
 <body>
@@ -503,6 +515,7 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
           <input type="search" class="busca" id="busca" placeholder="Buscar (ex.: GOLD, HardSell)" aria-label="Buscar por nome">
           <label class="ordem">Ordenar por <select id="ordem"><option value="lucro">Lucro</option><option value="gasto">Gasto</option><option value="vendas">Vendas</option><option value="roas">ROAS</option><option value="faturamento">Faturamento</option><option value="checkouts">IC</option><option value="ctr">CTR</option><option value="freq">Frequência</option><option value="d_lucro">Variação do lucro</option><option value="d_vendas">Variação de vendas</option></select></label>
         </div>
+        <div class="sel-bar" id="sel-bar" hidden></div>
         <div class="scroll" id="rk-tabela"><table class="stack"><thead><tr><th>Nome</th><th>Lucro</th><th>ROAS</th><th>Gasto</th><th>Vendas</th><th>Faturamento</th><th>CPA</th><th>CPI</th><th>IC</th><th>CTR</th><th>CPM</th><th>Frequência</th></tr></thead><tbody id="ranking"></tbody></table></div>
         <p class="nota" id="ranking-nota"></p>
         <div id="flow" hidden>
@@ -832,7 +845,7 @@ function desenhar() {
   delta('d-lucro', 'lucro', true, (v) => brl.format(v)); delta('d-fat', 'faturamento', true, (v) => brl.format(v)); delta('d-gasto', 'gasto', null, (v) => brl.format(v));
   delta('d-vendas', 'aprovadas', true, (v) => num.format(v)); delta('d-roas', 'roas', true, (v) => dec.format(v)); delta('d-cpa', 'cpa', false, (v) => brl.format(v));
   metaCard(a);
-  funil(); grafico(); ranking(); produtos();
+  funil(); selAtualizar(); produtos(); grafico();
 }
 
 function funil() {
@@ -970,9 +983,56 @@ function grafico() {
 }
 
 const vazia = (tb, cols, t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.textContent = t; tr.append(td); tb.replaceChildren(tr); };
+// ===== Seleção estilo Meta: campanha › conjunto › anúncios =====
+st.sel = { campanha: null, conjunto: null };
+function selFiltra(r, nivel) {
+  const sc = st.sel.campanha, sj = st.sel.conjunto;
+  if (nivel === 'conjunto' && sc) return r.campanha_id === sc.id;
+  if (nivel === 'anuncio') { if (sj) return r.conjunto_id === sj.id; if (sc) return r.campanha_id === sc.id; }
+  return true;
+}
+function selMarcado(r) { return (r.nivel === 'campanha' && st.sel.campanha && st.sel.campanha.id === r.id) || (r.nivel === 'conjunto' && st.sel.conjunto && st.sel.conjunto.id === r.id); }
+function selAlternar(r) {
+  if (r.nivel === 'campanha') { st.sel = selMarcado(r) ? { campanha: null, conjunto: null } : { campanha: { id: r.id, nome: r.nome }, conjunto: null }; }
+  else if (r.nivel === 'conjunto') {
+    if (selMarcado(r)) st.sel.conjunto = null;
+    else { st.sel.conjunto = { id: r.id, nome: r.nome }; if (!st.sel.campanha || st.sel.campanha.id !== r.campanha_id) st.sel.campanha = r.campanha_id ? { id: r.campanha_id, nome: r.campanha } : null; }
+  }
+  selAtualizar();
+}
+function selIrPara(nivel) { st.nivel = nivel; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x.dataset.nivel === nivel ? 'true' : 'false')); selAtualizar(); }
+function selCheck(r) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ck-hit';
+  const on = selMarcado(r); b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', (on ? 'Desmarcar ' : 'Selecionar ') + (r.nivel === 'campanha' ? 'a campanha ' : 'o conjunto ') + (r.nome || ''));
+  const c = document.createElement('span'); c.className = 'ck' + (on ? ' on' : ''); c.textContent = on ? '✓' : ''; b.append(c);
+  b.addEventListener('click', (e) => { e.stopPropagation(); selAlternar(r); });
+  return b;
+}
+function selAtualizar() {
+  const bar = $('sel-bar'); bar.textContent = '';
+  const sc = st.sel.campanha, sj = st.sel.conjunto;
+  if (sc || sj) {
+    const l = document.createElement('span'); l.className = 'lbl'; l.textContent = 'Filtrando:'; bar.append(l);
+    const chip = (rot, nome, limpar) => { const c = document.createElement('span'); c.className = 'sel-chip'; const t = document.createElement('span'); t.textContent = rot + ' ' + (nome || ''); t.title = nome || ''; const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Tirar filtro de ' + rot.toLowerCase()); x.addEventListener('click', limpar); c.append(t, x); return c; };
+    if (sc) bar.append(chip('📁', sc.nome, () => { st.sel = { campanha: null, conjunto: null }; selAtualizar(); }));
+    if (sj) { const sp = document.createElement('span'); sp.className = 'sel-seta'; sp.textContent = '›'; bar.append(sp, chip('🗂️', sj.nome, () => { st.sel.conjunto = null; selAtualizar(); })); }
+  }
+  bar.hidden = !(sc || sj);
+  // contagem nas abas
+  const objs = (st.dados && st.dados.objetos) || [];
+  const conta = (nv) => objs.filter((r) => r.nivel === nv && selFiltra(r, nv)).length;
+  document.querySelectorAll('.tab').forEach((t) => {
+    const nv = t.dataset.nivel; const base = { campanha: 'Campanhas', conjunto: 'Conjuntos', anuncio: 'Anúncios' }[nv];
+    t.textContent = base;
+    if ((sc || sj) && nv !== 'campanha') { const sm = document.createElement('small'); sm.textContent = conta(nv) + (nv === 'conjunto' ? ' na campanha' : sj ? ' no conjunto' : ' na campanha'); t.append(sm); }
+  });
+  ranking();
+}
+
 function filtrados() {
   const q = st.busca.trim().toLowerCase();
-  return ((st.dados && st.dados.objetos) || []).filter((r) => r.nivel === st.nivel && (!q || String(r.nome || '').toLowerCase().includes(q) || String(r.campanha || '').toLowerCase().includes(q)))
+  return ((st.dados && st.dados.objetos) || []).filter((r) => r.nivel === st.nivel && selFiltra(r, st.nivel) && (!q || String(r.nome || '').toLowerCase().includes(q) || String(r.campanha || '').toLowerCase().includes(q)))
     .sort((a, b) => { const v = (r) => (st.ordem === 'freq' ? (st.freq ? (st.freq[r.nivel] || {})[r.id] : null) : r[st.ordem]) ?? -Infinity; return v(b) - v(a); });
 }
 
@@ -1039,7 +1099,7 @@ function cmpResumo() {
 }
 function cmpLinhas() {
   const q = st.busca.trim().toLowerCase();
-  const pega = (d) => new Map(((d && d.objetos) || []).filter((r) => r.nivel === st.nivel).map((r) => [r.id, r]));
+  const pega = (d) => new Map(((d && d.objetos) || []).filter((r) => r.nivel === st.nivel && selFiltra(r, st.nivel)).map((r) => [r.id, r]));
   const ma = pega(cmp.A), mb = pega(cmp.B);
   const ids = new Set([...ma.keys(), ...mb.keys()]);
   const fq = (f, r) => (f && f[st.nivel] ? f[st.nivel][r.id] : null);
@@ -1151,7 +1211,8 @@ function ranking() {
   tb.replaceChildren(...rows.map((r) => {
     const tr = document.createElement('tr');
     tr.addEventListener('click', () => abrirItem(r));
-    const n = document.createElement('td'); n.append(document.createTextNode(r.nome || '(sem nome)'));
+    if (selMarcado(r)) tr.className = 'sel-on';
+    const n = document.createElement('td'); if (r.nivel !== 'anuncio') n.append(selCheck(r)); n.append(document.createTextNode(r.nome || '(sem nome)'));
     const seta = document.createElement('span'); seta.className = 'seta'; seta.textContent = '›'; n.append(seta);
     if (r.nivel !== 'campanha' && r.campanha) { const sp = document.createElement('span'); sp.className = 'camp'; sp.textContent = r.campanha; n.append(sp); }
     tr.append(n);
@@ -1213,7 +1274,7 @@ function flPreparar() {
 }
 function flItens() {
   const q = st.busca.trim().toLowerCase(); const d = fl.dados; if (!d) return [];
-  return d.itens.filter((it) => !q || String(it.nome || '').toLowerCase().includes(q) || String(it.campanha || '').toLowerCase().includes(q));
+  return d.itens.filter((it) => selFiltra(it, d.nivel) && (!q || String(it.nome || '').toLowerCase().includes(q) || String(it.campanha || '').toLowerCase().includes(q)));
 }
 function flDesenhar(aviso) {
   const svg = $('fl-svg'), d = fl.dados;
@@ -1294,7 +1355,16 @@ function flDetalhe(it) {
   m('CTR', o.ctr == null ? '—' : dec.format(o.ctr) + '%'); m('CPM', o.cpm == null ? '—' : R(o.cpm)); m('Frequência', st.freq === null ? '…' : fq == null ? '—' : dec.format(fq), fq >= 4 ? 'neg-t' : fq >= 3 ? 'meio-t' : '');
   const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'acao'; bt.style.marginTop = '10px'; bt.style.width = '100%'; bt.textContent = '⚙️ Pausar, ativar ou mudar orçamento';
   bt.addEventListener('click', () => { if (o.id) abrirItem(o); });
-  box.append(h3, sub, grid); if (o.id) box.append(bt); box.hidden = false;
+  box.append(h3, sub, grid);
+  if (fl.dados.nivel !== 'anuncio') {
+    const alvo = { nivel: fl.dados.nivel, id: it.id, nome: it.nome, campanha_id: it.campanha_id, campanha: it.campanha };
+    const prox = fl.dados.nivel === 'campanha' ? [['📂 Ver conjuntos desta campanha', 'conjunto'], ['🎬 Ver anúncios desta campanha', 'anuncio']] : [['🎬 Ver anúncios deste conjunto', 'anuncio']];
+    const lin = document.createElement('div'); lin.style.display = 'flex'; lin.style.gap = '8px'; lin.style.marginTop = '10px'; lin.style.flexWrap = 'wrap';
+    prox.forEach(([rot, nv]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'acao'; b.style.flex = '1'; b.textContent = rot;
+      b.addEventListener('click', () => { if (!selMarcado(alvo)) selAlternar(alvo); fl.foco = null; selIrPara(nv); }); lin.append(b); });
+    box.append(lin);
+  }
+  if (o.id) box.append(bt); box.hidden = false;
 }
 $('rk-tab').addEventListener('click', () => flModo(false));
 $('rk-flow').addEventListener('click', () => flModo(true));
@@ -1424,7 +1494,7 @@ $('pc-ok').addEventListener('click', () => {
 function marcarGrupo() { document.querySelectorAll('#grupo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g === st.grupo ? 'true' : 'false')); }
 document.querySelectorAll('#grupo button').forEach((b) => b.addEventListener('click', () => { if (st.grupo === b.dataset.g) return; st.grupo = b.dataset.g; guardar.set('kc_grupo', st.grupo); marcarGrupo(); carregar(); if (cmp.on) cmpCarregar(); }));
 marcarGrupo();
-document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { st.nivel = t.dataset.nivel; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t ? 'true' : 'false')); ranking(); }));
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => selIrPara(t.dataset.nivel)));
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
 $('recarregar').addEventListener('click', () => { if (!$('tela-funis').hidden) { if (!fn.atual) fnCarregar(); } else if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
