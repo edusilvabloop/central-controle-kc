@@ -1,6 +1,6 @@
 // Central de Controle · KC Cursos — service worker das notificações
-// v17 - menu inferior mais claro
-// v17 - menu inferior mais claro
+// v18 - ranking em flow
+// v18 - ranking em flow
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 
 self.addEventListener('install', () => self.skipWaiting());

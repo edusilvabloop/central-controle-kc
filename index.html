@@ -328,6 +328,37 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .fn-painel .lin2{display:flex;gap:8px}
 .fn-painel .lin2>*{flex:1}
 @media(max-width:760px){.fn-acoes .tx,#fn-status:empty{display:none}.fn-barra input{flex-basis:calc(100% - 60px)}.fn-acoes{width:100%}.fn-acoes select{flex:1}.fn-painel{position:fixed;left:8px;right:8px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 76px);width:auto;max-height:60vh}.fn-palco{height:calc(100dvh - 300px)}}
+
+.rk-modo{display:inline-flex;background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.rk-modo button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;min-height:38px}
+.rk-modo button[aria-pressed=true]{background:#34465B;color:#fff;font-weight:600}
+.fl-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fl-wrap{position:relative;margin-top:8px}
+.fl-wrap svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.fl-ax{fill:var(--mut);font-size:11px}.fl-grid{stroke:var(--ln)}
+.fl-ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+.fl-dim .fl-ln{opacity:.1}.fl-dim .fl-ln.on{opacity:1;stroke-width:3.4}
+.fl-dim .fl-pub{opacity:.12}.fl-dim .fl-pub.on{opacity:1}
+.fl-pub{stroke:var(--p);stroke-width:2}
+.fl-tip{position:absolute;pointer-events:none;background:rgba(13,19,26,.96);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.4);display:none;z-index:3;max-width:260px}
+.fl-leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-top:6px}
+.fl-leg span{display:inline-flex;align-items:center;gap:6px}
+.fl-dash{width:18px;border-top:2px dashed var(--warn)}
+.fl-dot{width:9px;height:9px;border-radius:50%;border:2px solid #fff}
+.fl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fl-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--p2);color:var(--ink);border-radius:99px;padding:6px 10px;font-size:12.5px;min-height:36px;text-align:left}
+.fl-chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.fl-chip.on{border-color:#fff;background:#1d2733}
+.fl-novo{font-size:10px;font-weight:700;color:#06210F;background:var(--ok);border-radius:99px;padding:1px 6px}
+.fl-det{margin-top:12px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:12px}
+.fl-det h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+.fl-det h3 i{width:11px;height:11px;border-radius:50%;flex:none}
+.fl-det .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.fl-met{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.fl-met div{background:var(--p);border:1px solid var(--ln);border-radius:10px;padding:8px}
+.fl-met span{display:block;color:var(--mut);font-size:11.5px}
+.fl-met b{font-size:15px}
+@media (max-width:560px){.fl-met{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -453,7 +484,7 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
       </section>
 
       <section class="card">
-        <div class="cab"><h2>Ranking de campanhas, conjuntos e anúncios</h2><button type="button" class="pill" id="cmp-abrir" aria-pressed="false">⇄ Comparar</button></div>
+        <div class="cab"><h2>Ranking de campanhas, conjuntos e anúncios</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><div class="rk-modo" role="group" aria-label="Visualização"><button type="button" id="rk-tab" aria-pressed="true">📋 Tabela</button><button type="button" id="rk-flow" aria-pressed="false">🌊 Ver em Flow</button></div><button type="button" class="pill" id="cmp-abrir" aria-pressed="false">⇄ Comparar</button></div></div>
         <div class="cmp-box" id="cmp-box" hidden>
           <div class="cmp-per"><b>Período A</b> <span class="lbl">(antes)</span>
             <div class="pc-linha"><label>De<input type="date" id="cmp-a0" min="2025-01-16"></label><label>Até<input type="date" id="cmp-a1" min="2025-01-16"></label></div></div>
@@ -472,8 +503,19 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
           <input type="search" class="busca" id="busca" placeholder="Buscar (ex.: GOLD, HardSell)" aria-label="Buscar por nome">
           <label class="ordem">Ordenar por <select id="ordem"><option value="lucro">Lucro</option><option value="gasto">Gasto</option><option value="vendas">Vendas</option><option value="roas">ROAS</option><option value="faturamento">Faturamento</option><option value="checkouts">IC</option><option value="ctr">CTR</option><option value="freq">Frequência</option><option value="d_lucro">Variação do lucro</option><option value="d_vendas">Variação de vendas</option></select></label>
         </div>
-        <div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Lucro</th><th>ROAS</th><th>Gasto</th><th>Vendas</th><th>Faturamento</th><th>CPA</th><th>CPI</th><th>IC</th><th>CTR</th><th>CPM</th><th>Frequência</th></tr></thead><tbody id="ranking"></tbody></table></div>
+        <div class="scroll" id="rk-tabela"><table class="stack"><thead><tr><th>Nome</th><th>Lucro</th><th>ROAS</th><th>Gasto</th><th>Vendas</th><th>Faturamento</th><th>CPA</th><th>CPI</th><th>IC</th><th>CTR</th><th>CPM</th><th>Frequência</th></tr></thead><tbody id="ranking"></tbody></table></div>
         <p class="nota" id="ranking-nota"></p>
+        <div id="flow" hidden>
+          <div class="fl-top">
+            <div class="rk-modo" role="group" aria-label="Medida do Flow"><button type="button" data-fm="acum" aria-pressed="true">CPA acumulado</button><button type="button" data-fm="m3" aria-pressed="false">CPA 3 dias</button></div>
+            <span class="lbl" id="fl-cont"></span>
+          </div>
+          <div class="fl-wrap" id="fl-wrap"><svg id="fl-svg" role="img" aria-label="CPA ao longo do tempo"></svg><div class="fl-tip" id="fl-tip"></div></div>
+          <div class="fl-leg"><span><span class="fl-dash"></span>Régua CPA R$ 61</span><span><span class="fl-dot"></span>Publicação</span><span>Toque num item para ver só ele</span></div>
+          <div class="fl-det" id="fl-det" hidden></div>
+          <div class="fl-chips" id="fl-chips"></div>
+          <p class="nota" id="fl-nota"></p>
+        </div>
       </section>
 
       <section class="card">
@@ -724,6 +766,7 @@ async function carregar() {
   $('recarregar').disabled = true;
   try {
     st.dados = await chamar('painel', { codigo: st.codigo, de: st.de, ate: st.ate, grupo: st.grupo });
+    fl.chave = '';
     carregarFreq();
     $('erro-painel').hidden = true;
     desenhar();
@@ -1097,6 +1140,9 @@ async function carregarFreq() {
   if (st.dados) ranking();
 }
 function ranking() {
+  $('rk-tabela').hidden = fl.on; $('ranking-nota').hidden = fl.on; $('flow').hidden = !fl.on;
+  $('ordem').closest('label').hidden = fl.on;
+  if (fl.on) return flAtualizar();
   if (cmp.on) return rankingCmp();
   const tb = $('ranking'); const todos = filtrados(); const rows = todos.slice(0, 100);
   $('ranking-nota').textContent = todos.length > 100 ? 'Mostrando os 100 primeiros de ' + num.format(todos.length) + '. Use a busca para achar os outros.' : num.format(todos.length) + ' com gasto ou venda no período.';
@@ -1121,6 +1167,129 @@ function ranking() {
     return tr;
   }));
 }
+// ===== FLOW: CPA ao longo do tempo, desde a publicação =====
+const fl = { on: guardar.get('kc_flow') === '1', modo: 'acum', foco: null, dados: null, chave: '', seq: 0 };
+const FL_CORES = ['#5B8DEF','#F59E0B','#E879F9','#2DD4BF','#EF4444','#C4B5FD','#F472B6','#94A3B8','#22C55E','#FFFFFF','#FB923C','#38BDF8','#A3E635','#FDA4AF','#FACC15','#818CF8'];
+const FL_REGUA = 61, FL_CAP = 200;
+const flDias = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+const flAdd = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const flDD = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+function flModo(on) {
+  fl.on = on; guardar.set('kc_flow', on ? '1' : '0');
+  $('rk-tab').setAttribute('aria-pressed', String(!on)); $('rk-flow').setAttribute('aria-pressed', String(on));
+  ranking();
+}
+async function flAtualizar() {
+  const chave = [st.de, st.ate, st.grupo, st.nivel].join('|');
+  if (fl.dados && fl.chave === chave) return flDesenhar();
+  if (st.de - st.ate < 2) { fl.dados = null; fl.chave = ''; flDesenhar('Escolha um período de pelo menos 3 dias (ex.: 7 dias ou 30 dias) para ver o Flow.'); return; }
+  const seq = ++fl.seq; $('fl-nota').textContent = 'Carregando o Flow…'; $('flow').classList.add('esq');
+  try {
+    const j = await chamar('flow', { codigo: st.codigo, de: st.de, ate: st.ate, grupo: st.grupo, nivel: st.nivel, min_gasto: 200, min_vendas: 3 });
+    if (seq !== fl.seq) return;
+    fl.dados = j; fl.chave = chave; fl.foco = null; flPreparar(); flDesenhar();
+  } catch (e) {
+    if (seq !== fl.seq) return;
+    if (e.status === 403) { guardar.del('kc_codigo'); st.codigo = ''; tela('entrar'); return; }
+    flDesenhar('Não foi possível carregar o Flow (' + e.message + ').');
+  } finally { if (seq === fl.seq) $('flow').classList.remove('esq'); }
+}
+function flPreparar() {
+  const d = fl.dados; if (!d) return;
+  d.itens.forEach((it, i) => {
+    it.cor = FL_CORES[i % FL_CORES.length];
+    const mapa = new Map((it.serie || []).map((x) => [x[0], x]));
+    const ini = it.publicado && it.publicado > d.desde ? it.publicado : d.desde;
+    const dias = []; for (let k = 0, dt = ini; dt <= d.ate; k++, dt = flAdd(ini, k)) { const x = mapa.get(dt); dias.push([dt, x ? Number(x[1]) : 0, x ? Number(x[2]) : 0]); }
+    let g = 0, v = 0;
+    it.acum = dias.map(([dt, gs, vs]) => { g += gs; v += vs; return [dt, v ? g / v : null, g, v]; });
+    it.m3 = dias.map(([dt], k) => { const w = dias.slice(Math.max(0, k - 2), k + 1); const g3 = w.reduce((a, x) => a + x[1], 0), v3 = w.reduce((a, x) => a + x[2], 0); return [dt, v3 ? g3 / v3 : (g3 >= 40 ? FL_CAP : null), g3, v3]; });
+    it.tot = { g, v };
+    const u3 = dias.filter((x) => x[0] >= flAdd(d.ate, -2)), g3 = u3.reduce((a, x) => a + x[1], 0), v3 = u3.reduce((a, x) => a + x[2], 0);
+    it.ativo = g3 > 5; it.c3 = !it.ativo ? null : v3 ? g3 / v3 : Infinity;
+    it.novo = !!it.publicado && flDias(it.publicado, d.ate) <= 7;
+    it.antes = it.publicado && it.publicado < d.desde;
+  });
+}
+function flItens() {
+  const q = st.busca.trim().toLowerCase(); const d = fl.dados; if (!d) return [];
+  return d.itens.filter((it) => !q || String(it.nome || '').toLowerCase().includes(q) || String(it.campanha || '').toLowerCase().includes(q));
+}
+function flDesenhar(aviso) {
+  const svg = $('fl-svg'), d = fl.dados;
+  $('fl-det').hidden = true; $('fl-chips').textContent = ''; $('fl-tip').style.display = 'none';
+  if (aviso || !d) { svg.innerHTML = ''; svg.removeAttribute('viewBox'); $('fl-cont').textContent = ''; $('fl-nota').textContent = aviso || ''; return; }
+  const itens = flItens();
+  if (fl.foco && !itens.some((x) => x.id === fl.foco)) fl.foco = null;
+  const NOMEN = { campanha: 'campanhas', conjunto: 'conjuntos', anuncio: 'anúncios' };
+  $('fl-cont').textContent = itens.length + ' ' + NOMEN[d.nivel] + ' com R$ 200+ de gasto e 3+ vendas';
+  $('fl-nota').textContent = itens.length ? 'Cada linha começa no dia em que o item foi publicado (ou no início do período, se é mais antigo). “CPA acumulado” soma desde esse ponto; “CPA 3 dias” mostra o ritmo recente. Valores acima de R$ 200 aparecem no topo.' : '';
+  if (!itens.length) { svg.innerHTML = ''; $('fl-nota').textContent = 'Nenhum item com R$ 200 ou mais de gasto e 3 ou mais vendas neste período.'; return; }
+  const W = Math.max(300, Math.round($('fl-wrap').clientWidth || 600)), H = W < 560 ? Math.round(W * 0.9) : Math.round(W * 0.45);
+  const L = 40, Rm = 10, T = 12, B = 24, n = Math.max(1, flDias(d.desde, d.ate));
+  const X = (dt) => L + (flDias(d.desde, dt) / n) * (W - L - Rm);
+  const Y = (v) => T + (1 - Math.min(v, FL_CAP) / FL_CAP) * (H - T - B);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let h = '';
+  for (let v = 0; v <= FL_CAP; v += 50) h += `<line class="fl-grid" x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}"/><text class="fl-ax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v === FL_CAP ? '200+' : v}</text>`;
+  const marcas = W < 560 ? 3 : 6; for (let k = 0; k <= marcas; k++) { const dt = flAdd(d.desde, Math.round((n * k) / marcas)); h += `<text class="fl-ax" x="${X(dt)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === marcas ? 'end' : 'middle'}">${flDD(dt)}</text>`; }
+  h += `<line x1="${L}" x2="${W - Rm}" y1="${Y(FL_REGUA)}" y2="${Y(FL_REGUA)}" stroke="#F5B83D" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  itens.forEach((it) => {
+    const pts = it[fl.modo].filter((p) => p[1] != null); const on = fl.foco === it.id ? ' on' : '';
+    if (pts.length) h += `<path class="fl-ln${on}" stroke="${it.cor}" ${it.novo ? 'stroke-width="3"' : ''} d="${pts.map((p, k) => (k ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
+    if (!it.antes && it.publicado) h += `<circle class="fl-pub${on}" cx="${X(it.publicado)}" cy="${pts.length ? Y(pts[0][1]) : Y(FL_CAP)}" r="5.5" fill="${it.cor}"/>`;
+  });
+  h += `<rect id="fl-hit" x="${L}" y="${T}" width="${W - L - Rm}" height="${H - T - B}" fill="transparent"/>`;
+  svg.innerHTML = h; svg.classList.toggle('fl-dim', !!fl.foco);
+  const hit = $('fl-hit'); const mostra = (e) => flTip(e, itens, X, n, W, L, Rm);
+  hit.addEventListener('pointermove', mostra); hit.addEventListener('pointerdown', mostra); hit.addEventListener('pointerleave', () => { $('fl-tip').style.display = 'none'; });
+  const ch = $('fl-chips');
+  itens.forEach((it) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fl-chip' + (fl.foco === it.id ? ' on' : ''); b.setAttribute('aria-pressed', String(fl.foco === it.id));
+    const bol = document.createElement('i'); bol.style.background = it.cor; b.append(bol, document.createTextNode(it.nome || '(sem nome)'));
+    if (it.novo) { const nv = document.createElement('span'); nv.className = 'fl-novo'; nv.textContent = 'NOVO'; b.append(nv); }
+    b.addEventListener('click', () => { fl.foco = fl.foco === it.id ? null : it.id; flDesenhar(); if (fl.foco) $('fl-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    ch.append(b);
+  });
+  if (fl.foco) flDetalhe(itens.find((x) => x.id === fl.foco));
+}
+function flTip(e, itens, X, n, W, L, Rm) {
+  const svg = $('fl-svg'), r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+  const dt = flAdd(fl.dados.desde, Math.max(0, Math.min(n, Math.round(((x - L) / (W - L - Rm)) * n))));
+  const lista = (fl.foco ? itens.filter((i) => i.id === fl.foco) : itens).map((it) => { const p = it[fl.modo].find((q) => q[0] === dt); return p && p[1] != null ? { it, p } : null; }).filter(Boolean).sort((a, b) => a.p[1] - b.p[1]);
+  const t = $('fl-tip'); if (!lista.length) { t.style.display = 'none'; return; }
+  t.textContent = '';
+  const cab = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = flDD(dt); cab.append(bb, document.createTextNode(' · ' + (fl.modo === 'acum' ? 'CPA acumulado' : 'CPA 3 dias'))); t.append(cab);
+  lista.slice(0, 7).forEach(({ it, p }) => { const l = document.createElement('div'); const c = document.createElement('span'); c.style.color = it.cor; c.textContent = '● '; const v = document.createElement('b'); v.textContent = p[1] >= FL_CAP && !p[3] ? 'sem venda' : R(p[1]); l.append(c, document.createTextNode(String(it.nome || '').slice(0, 26) + ': '), v); t.append(l); });
+  t.style.display = 'block'; const px = e.clientX - r.left, w = t.offsetWidth; t.style.left = Math.min(Math.max(px - w / 2, 0), r.width - w) + 'px'; t.style.top = '4px';
+}
+function flDetalhe(it) {
+  const box = $('fl-det'); if (!it) { box.hidden = true; return; }
+  const o = ((st.dados && st.dados.objetos) || []).find((r) => r.nivel === fl.dados.nivel && r.id === it.id) || {};
+  const fq = st.freq ? (st.freq[fl.dados.nivel] || {})[it.id] : undefined;
+  box.textContent = '';
+  const h3 = document.createElement('h3'); const bol = document.createElement('i'); bol.style.background = it.cor; h3.append(bol, document.createTextNode(it.nome || '(sem nome)'));
+  const sub = document.createElement('div'); sub.className = 'sub';
+  const pub = it.publicado ? 'Publicado em ' + flDD(it.publicado) + ' · ' + (flDias(it.publicado, ymdBR(0)) + 1) + ' dias no ar' : 'Data de publicação desconhecida';
+  let tend = 'parado nos últimos 3 dias';
+  const cpaT = it.tot.v ? it.tot.g / it.tot.v : null;
+  if (it.ativo) tend = it.c3 === Infinity ? 'sem venda nos últimos 3 dias' : cpaT && it.c3 < cpaT * 0.9 ? '▼ melhorando (CPA 3 dias ' + R(it.c3) + ')' : cpaT && it.c3 > cpaT * 1.1 ? '▲ piorando (CPA 3 dias ' + R(it.c3) + ')' : '= estável (CPA 3 dias ' + R(it.c3) + ')';
+  sub.textContent = pub + (it.campanha && fl.dados.nivel !== 'campanha' ? ' · ' + it.campanha : '') + ' · ' + tend;
+  const grid = document.createElement('div'); grid.className = 'fl-met';
+  const m = (rot, val, cls) => { const d = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = rot; const b = document.createElement('b'); b.textContent = val; if (cls) b.className = cls; d.append(s1, b); grid.append(d); };
+  m('Gasto', R(o.gasto)); m('Vendas', o.vendas == null ? '—' : num.format(o.vendas)); m('Faturamento', R(o.faturamento)); m('Lucro', R(o.lucro), sinalT(o.lucro));
+  m('ROAS', o.roas == null ? '—' : dec.format(o.roas)); m('CPA', o.cpa == null ? '—' : R(o.cpa), o.cpa == null ? '' : o.cpa <= FL_REGUA ? 'pos-t' : 'neg-t'); m('CPI', o.cpi == null ? '—' : R(o.cpi)); m('IC', num.format(o.checkouts || 0));
+  m('CTR', o.ctr == null ? '—' : dec.format(o.ctr) + '%'); m('CPM', o.cpm == null ? '—' : R(o.cpm)); m('Frequência', st.freq === null ? '…' : fq == null ? '—' : dec.format(fq), fq >= 4 ? 'neg-t' : fq >= 3 ? 'meio-t' : '');
+  const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'acao'; bt.style.marginTop = '10px'; bt.style.width = '100%'; bt.textContent = '⚙️ Pausar, ativar ou mudar orçamento';
+  bt.addEventListener('click', () => { if (o.id) abrirItem(o); });
+  box.append(h3, sub, grid); if (o.id) box.append(bt); box.hidden = false;
+}
+$('rk-tab').addEventListener('click', () => flModo(false));
+$('rk-flow').addEventListener('click', () => flModo(true));
+$('rk-tab').setAttribute('aria-pressed', String(!fl.on)); $('rk-flow').setAttribute('aria-pressed', String(fl.on));
+document.querySelectorAll('[data-fm]').forEach((b) => b.addEventListener('click', () => { fl.modo = b.dataset.fm; document.querySelectorAll('[data-fm]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); flDesenhar(); }));
+addEventListener('resize', () => { if (fl.on && fl.dados) flDesenhar(); });
+
 function produtos() {
   const tb = $('produtos'); const rows = (st.dados && st.dados.produtos) || [];
   if (!rows.length) { vazia(tb, 3, 'Nenhuma venda aprovada neste período.'); return; }
