@@ -511,7 +511,7 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
             <span class="lbl" id="fl-cont"></span>
           </div>
           <div class="fl-wrap" id="fl-wrap"><svg id="fl-svg" role="img" aria-label="CPA ao longo do tempo"></svg><div class="fl-tip" id="fl-tip"></div></div>
-          <div class="fl-leg"><span><span class="fl-dash"></span>Régua CPA R$ 61</span><span><span class="fl-dot"></span>Publicação</span><span>Toque num item para ver só ele</span></div>
+          <div class="fl-leg"><span><span class="fl-dash"></span>Régua CPA R$ 61</span><span><span class="fl-dot"></span>Publicação</span><span>Toque numa linha ou num nome para ver só ele · toque fora para ver todos</span></div>
           <div class="fl-det" id="fl-det" hidden></div>
           <div class="fl-chips" id="fl-chips"></div>
           <p class="nota" id="fl-nota"></p>
@@ -1243,6 +1243,18 @@ function flDesenhar(aviso) {
   svg.innerHTML = h; svg.classList.toggle('fl-dim', !!fl.foco);
   const hit = $('fl-hit'); const mostra = (e) => flTip(e, itens, X, n, W, L, Rm);
   hit.addEventListener('pointermove', mostra); hit.addEventListener('pointerdown', mostra); hit.addEventListener('pointerleave', () => { $('fl-tip').style.display = 'none'; });
+  // Tocar/clicar no gráfico seleciona a linha mais próxima do ponto tocado
+  hit.addEventListener('click', (e) => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+    const dt = flAdd(d.desde, Math.max(0, Math.min(n, Math.round(((x - L) / (W - L - Rm)) * n))));
+    let melhor = null, dist = Infinity;
+    itens.forEach((it) => { const p = it[fl.modo].find((q) => q[0] === dt); if (p && p[1] != null) { const dy = Math.abs(Y(p[1]) - y); if (dy < dist) { dist = dy; melhor = it; } } });
+    const limite = 30 * W / r.width;
+    fl.foco = melhor && dist <= limite ? melhor.id : null;
+    $('fl-tip').style.display = 'none';
+    flDesenhar();
+  });
+  hit.style.cursor = 'pointer';
   const ch = $('fl-chips');
   itens.forEach((it) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fl-chip' + (fl.foco === it.id ? ' on' : ''); b.setAttribute('aria-pressed', String(fl.foco === it.id));
