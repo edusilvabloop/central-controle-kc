@@ -1,6 +1,6 @@
 // Central de Controle · KC Cursos — service worker das notificações
-// v21 - selecao no flow
-// v21 - selecao no flow
+// v22 - flow linhas de referencia
+// v22 - flow linhas de referencia
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 
 self.addEventListener('install', () => self.skipWaiting());

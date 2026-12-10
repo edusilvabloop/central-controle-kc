@@ -371,6 +371,11 @@ summary{cursor:pointer;color:var(--ink);min-height:32px}
 .ck-hit{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;margin:-9px 0 -9px -9px;border:0;background:none;padding:0}
 tr.sel-on td{background:rgba(59,130,246,.10)}
 .tab small{display:block;font-size:10.5px;color:var(--mut);font-weight:400}
+.fl-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fl-ref{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--p2);color:var(--mut);border-radius:99px;padding:5px 10px;font-size:12.5px;min-height:34px}
+.fl-ref i{width:18px;border-top:2px dashed currentColor;flex:none}
+.fl-ref[aria-pressed=true]{color:var(--ink);border-color:rgba(255,255,255,.35);background:#1d2733}
+.fl-ref[aria-pressed=false] i{opacity:.35}
 </style>
 </head>
 <body>
@@ -496,7 +501,7 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
       </section>
 
       <section class="card">
-        <div class="cab"><h2>Ranking de campanhas, conjuntos e anúncios</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><div class="rk-modo" role="group" aria-label="Visualização"><button type="button" id="rk-tab" aria-pressed="true">📋 Tabela</button><button type="button" id="rk-flow" aria-pressed="false">🌊 Ver em Flow</button></div><button type="button" class="pill" id="cmp-abrir" aria-pressed="false">⇄ Comparar</button></div></div>
+        <div class="cab"><h2>Ranking de campanhas, conjuntos e anúncios</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><div class="rk-modo" role="group" aria-label="Visualização"><button type="button" id="rk-tab" aria-pressed="true">📋 Tabela</button><button type="button" id="rk-flow" aria-pressed="false">🌊 FLOW</button></div><button type="button" class="pill" id="cmp-abrir" aria-pressed="false">⇄ Comparar</button></div></div>
         <div class="cmp-box" id="cmp-box" hidden>
           <div class="cmp-per"><b>Período A</b> <span class="lbl">(antes)</span>
             <div class="pc-linha"><label>De<input type="date" id="cmp-a0" min="2025-01-16"></label><label>Até<input type="date" id="cmp-a1" min="2025-01-16"></label></div></div>
@@ -520,11 +525,12 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <p class="nota" id="ranking-nota"></p>
         <div id="flow" hidden>
           <div class="fl-top">
-            <div class="rk-modo" role="group" aria-label="Medida do Flow"><button type="button" data-fm="acum" aria-pressed="true">CPA acumulado</button><button type="button" data-fm="m3" aria-pressed="false">CPA 3 dias</button></div>
+            <div class="rk-modo" role="group" aria-label="Medida do Flow"><button type="button" data-fm="acum" aria-pressed="true">CPA acumulado</button><button type="button" data-fm="m3" aria-pressed="false">CPA 1D</button></div>
             <span class="lbl" id="fl-cont"></span>
           </div>
           <div class="fl-wrap" id="fl-wrap"><svg id="fl-svg" role="img" aria-label="CPA ao longo do tempo"></svg><div class="fl-tip" id="fl-tip"></div></div>
-          <div class="fl-leg"><span><span class="fl-dash"></span>Régua CPA R$ 61</span><span><span class="fl-dot"></span>Publicação</span><span>Toque numa linha ou num nome para ver só ele · toque fora para ver todos</span></div>
+          <div class="fl-refs" id="fl-refs" role="group" aria-label="Linhas de referência"></div>
+          <div class="fl-leg"><span><span class="fl-dot"></span>Publicação</span><span>Toque numa linha ou num nome para ver só ele · toque fora para ver todos</span></div>
           <div class="fl-det" id="fl-det" hidden></div>
           <div class="fl-chips" id="fl-chips"></div>
           <p class="nota" id="fl-nota"></p>
@@ -1232,6 +1238,25 @@ function ranking() {
 const fl = { on: guardar.get('kc_flow') === '1', modo: 'acum', foco: null, dados: null, chave: '', seq: 0 };
 const FL_CORES = ['#5B8DEF','#F59E0B','#E879F9','#2DD4BF','#EF4444','#C4B5FD','#F472B6','#94A3B8','#22C55E','#FFFFFF','#FB923C','#38BDF8','#A3E635','#FDA4AF','#FACC15','#818CF8'];
 const FL_REGUA = 61, FL_CAP = 200;
+const FL_REFS = [
+  { k: 'regua', rot: 'Régua', cor: '#22C55E', valor: () => FL_REGUA },
+  { k: 'c30', rot: 'CPA 30 dias', cor: '#FACC15', valor: () => (fl.dados && fl.dados.cpa_30 != null ? Number(fl.dados.cpa_30) : null) },
+  { k: 'c100', rot: 'CPA R$ 100', cor: '#FB923C', valor: () => 100 },
+  { k: 'c125', rot: 'CPA R$ 125', cor: '#EF4444', valor: () => 125 },
+];
+let flRefsOn; try { flRefsOn = JSON.parse(guardar.get('kc_flow_refs') || 'null'); } catch { flRefsOn = null; }
+if (!flRefsOn) flRefsOn = { regua: true, c30: true, c100: true, c125: true };
+function flRefsBotoes() {
+  const box = $('fl-refs'); box.textContent = '';
+  FL_REFS.forEach((r) => {
+    const v = r.valor(); const b = document.createElement('button'); b.type = 'button'; b.className = 'fl-ref'; b.style.color = flRefsOn[r.k] ? r.cor : '';
+    b.setAttribute('aria-pressed', String(!!flRefsOn[r.k]));
+    const ic = document.createElement('i'); ic.style.borderTopColor = r.cor;
+    b.append(ic, document.createTextNode(r.rot + (r.k === 'c30' || r.k === 'regua' ? (v == null ? '' : ' · ' + R(v)) : '')));
+    b.addEventListener('click', () => { flRefsOn[r.k] = !flRefsOn[r.k]; guardar.set('kc_flow_refs', JSON.stringify(flRefsOn)); flDesenhar(); });
+    box.append(b);
+  });
+}
 const flDias = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
 const flAdd = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const flDD = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
@@ -1264,7 +1289,7 @@ function flPreparar() {
     const dias = []; for (let k = 0, dt = ini; dt <= d.ate; k++, dt = flAdd(ini, k)) { const x = mapa.get(dt); dias.push([dt, x ? Number(x[1]) : 0, x ? Number(x[2]) : 0]); }
     let g = 0, v = 0;
     it.acum = dias.map(([dt, gs, vs]) => { g += gs; v += vs; return [dt, v ? g / v : null, g, v]; });
-    it.m3 = dias.map(([dt], k) => { const w = dias.slice(Math.max(0, k - 2), k + 1); const g3 = w.reduce((a, x) => a + x[1], 0), v3 = w.reduce((a, x) => a + x[2], 0); return [dt, v3 ? g3 / v3 : (g3 >= 40 ? FL_CAP : null), g3, v3]; });
+    it.m3 = dias.map(([dt, g1, v1]) => [dt, v1 ? g1 / v1 : (g1 >= 40 ? FL_CAP : null), g1, v1]);
     it.tot = { g, v };
     const u3 = dias.filter((x) => x[0] >= flAdd(d.ate, -2)), g3 = u3.reduce((a, x) => a + x[1], 0), v3 = u3.reduce((a, x) => a + x[2], 0);
     it.ativo = g3 > 5; it.c3 = !it.ativo ? null : v3 ? g3 / v3 : Infinity;
@@ -1289,6 +1314,7 @@ function flDesenhar(aviso) {
   const svg = $('fl-svg'), d = fl.dados;
   $('fl-det').hidden = true; $('fl-chips').textContent = ''; $('fl-tip').style.display = 'none';
   if (aviso || !d) { svg.innerHTML = ''; svg.removeAttribute('viewBox'); $('fl-cont').textContent = ''; $('fl-nota').textContent = aviso || ''; return; }
+  flRefsBotoes();
   const itens = flItens();
   const selAqui = d.nivel === 'campanha' ? st.sel.campanha : d.nivel === 'conjunto' ? st.sel.conjunto : null;
   if (selAqui && itens.some((x) => x.id === selAqui.id)) fl.foco = selAqui.id;
@@ -1296,7 +1322,7 @@ function flDesenhar(aviso) {
   if (fl.foco && !itens.some((x) => x.id === fl.foco)) fl.foco = null;
   const NOMEN = { campanha: 'campanhas', conjunto: 'conjuntos', anuncio: 'anúncios' };
   $('fl-cont').textContent = itens.length + ' ' + NOMEN[d.nivel] + ' com R$ 200+ de gasto e 3+ vendas';
-  $('fl-nota').textContent = itens.length ? 'Cada linha começa no dia em que o item foi publicado (ou no início do período, se é mais antigo). “CPA acumulado” soma desde esse ponto; “CPA 3 dias” mostra o ritmo recente. Valores acima de R$ 200 aparecem no topo.' : '';
+  $('fl-nota').textContent = itens.length ? 'Cada linha começa no dia em que o item foi publicado (ou no início do período, se é mais antigo). “CPA acumulado” soma desde esse ponto; “CPA 1D” mostra o CPA de cada dia (dia sem venda com R$ 40+ gastos vai para o topo). Valores acima de R$ 200 aparecem no topo.' : '';
   if (!itens.length) { svg.innerHTML = ''; $('fl-nota').textContent = (st.sel.campanha || st.sel.conjunto) && d.nivel !== 'campanha' ? 'Dentro da seleção, nenhum item teve R$ 200 ou mais de gasto e 3 ou mais vendas neste período. Veja na Tabela para enxergar todos.' : 'Nenhum item com R$ 200 ou mais de gasto e 3 ou mais vendas neste período.'; return; }
   const W = Math.max(300, Math.round($('fl-wrap').clientWidth || 600)), H = W < 560 ? Math.round(W * 0.9) : Math.round(W * 0.45);
   const L = 40, Rm = 10, T = 12, B = 24, n = Math.max(1, flDias(d.desde, d.ate));
@@ -1306,7 +1332,7 @@ function flDesenhar(aviso) {
   let h = '';
   for (let v = 0; v <= FL_CAP; v += 50) h += `<line class="fl-grid" x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}"/><text class="fl-ax" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v === FL_CAP ? '200+' : v}</text>`;
   const marcas = W < 560 ? 3 : 6; for (let k = 0; k <= marcas; k++) { const dt = flAdd(d.desde, Math.round((n * k) / marcas)); h += `<text class="fl-ax" x="${X(dt)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === marcas ? 'end' : 'middle'}">${flDD(dt)}</text>`; }
-  h += `<line x1="${L}" x2="${W - Rm}" y1="${Y(FL_REGUA)}" y2="${Y(FL_REGUA)}" stroke="#F5B83D" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  FL_REFS.forEach((r) => { const v = r.valor(); if (!flRefsOn[r.k] || v == null) return; h += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="${r.cor}" stroke-dasharray="6 5" stroke-width="1.6" opacity=".9"/>`; });
   itens.forEach((it) => {
     const pts = it[fl.modo].filter((p) => p[1] != null); const on = fl.foco === it.id ? ' on' : '';
     if (pts.length) h += `<path class="fl-ln${on}" stroke="${it.cor}" ${it.novo ? 'stroke-width="3"' : ''} d="${pts.map((p, k) => (k ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`;
@@ -1344,7 +1370,7 @@ function flTip(e, itens, X, n, W, L, Rm) {
   const lista = (fl.foco ? itens.filter((i) => i.id === fl.foco) : itens).map((it) => { const p = it[fl.modo].find((q) => q[0] === dt); return p && p[1] != null ? { it, p } : null; }).filter(Boolean).sort((a, b) => a.p[1] - b.p[1]);
   const t = $('fl-tip'); if (!lista.length) { t.style.display = 'none'; return; }
   t.textContent = '';
-  const cab = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = flDD(dt); cab.append(bb, document.createTextNode(' · ' + (fl.modo === 'acum' ? 'CPA acumulado' : 'CPA 3 dias'))); t.append(cab);
+  const cab = document.createElement('div'); const bb = document.createElement('b'); bb.textContent = flDD(dt); cab.append(bb, document.createTextNode(' · ' + (fl.modo === 'acum' ? 'CPA acumulado' : 'CPA 1D'))); t.append(cab);
   lista.slice(0, 7).forEach(({ it, p }) => { const l = document.createElement('div'); const c = document.createElement('span'); c.style.color = it.cor; c.textContent = '● '; const v = document.createElement('b'); v.textContent = p[1] >= FL_CAP && !p[3] ? 'sem venda' : R(p[1]); l.append(c, document.createTextNode(String(it.nome || '').slice(0, 26) + ': '), v); t.append(l); });
   t.style.display = 'block'; const px = e.clientX - r.left, w = t.offsetWidth; t.style.left = Math.min(Math.max(px - w / 2, 0), r.width - w) + 'px'; t.style.top = '4px';
 }
