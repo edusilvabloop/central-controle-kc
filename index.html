@@ -1272,6 +1272,15 @@ function flPreparar() {
     it.antes = it.publicado && it.publicado < d.desde;
   });
 }
+// No Flow, destacar uma campanha/conjunto também seleciona (igual à caixinha da tabela)
+function flSync() {
+  const d = fl.dados; if (!d || d.nivel === 'anuncio') return flDesenhar();
+  const it = d.itens.find((x) => x.id === fl.foco);
+  if (d.nivel === 'campanha') st.sel = it ? { campanha: { id: it.id, nome: it.nome }, conjunto: null } : { campanha: null, conjunto: null };
+  else if (it) { st.sel.conjunto = { id: it.id, nome: it.nome }; if (it.campanha_id) st.sel.campanha = { id: it.campanha_id, nome: it.campanha }; }
+  else st.sel.conjunto = null;
+  selAtualizar();
+}
 function flItens() {
   const q = st.busca.trim().toLowerCase(); const d = fl.dados; if (!d) return [];
   return d.itens.filter((it) => selFiltra(it, d.nivel) && (!q || String(it.nome || '').toLowerCase().includes(q) || String(it.campanha || '').toLowerCase().includes(q)));
@@ -1281,11 +1290,14 @@ function flDesenhar(aviso) {
   $('fl-det').hidden = true; $('fl-chips').textContent = ''; $('fl-tip').style.display = 'none';
   if (aviso || !d) { svg.innerHTML = ''; svg.removeAttribute('viewBox'); $('fl-cont').textContent = ''; $('fl-nota').textContent = aviso || ''; return; }
   const itens = flItens();
+  const selAqui = d.nivel === 'campanha' ? st.sel.campanha : d.nivel === 'conjunto' ? st.sel.conjunto : null;
+  if (selAqui && itens.some((x) => x.id === selAqui.id)) fl.foco = selAqui.id;
+  else if (d.nivel !== 'anuncio' && !selAqui) fl.foco = null;
   if (fl.foco && !itens.some((x) => x.id === fl.foco)) fl.foco = null;
   const NOMEN = { campanha: 'campanhas', conjunto: 'conjuntos', anuncio: 'anúncios' };
   $('fl-cont').textContent = itens.length + ' ' + NOMEN[d.nivel] + ' com R$ 200+ de gasto e 3+ vendas';
   $('fl-nota').textContent = itens.length ? 'Cada linha começa no dia em que o item foi publicado (ou no início do período, se é mais antigo). “CPA acumulado” soma desde esse ponto; “CPA 3 dias” mostra o ritmo recente. Valores acima de R$ 200 aparecem no topo.' : '';
-  if (!itens.length) { svg.innerHTML = ''; $('fl-nota').textContent = 'Nenhum item com R$ 200 ou mais de gasto e 3 ou mais vendas neste período.'; return; }
+  if (!itens.length) { svg.innerHTML = ''; $('fl-nota').textContent = (st.sel.campanha || st.sel.conjunto) && d.nivel !== 'campanha' ? 'Dentro da seleção, nenhum item teve R$ 200 ou mais de gasto e 3 ou mais vendas neste período. Veja na Tabela para enxergar todos.' : 'Nenhum item com R$ 200 ou mais de gasto e 3 ou mais vendas neste período.'; return; }
   const W = Math.max(300, Math.round($('fl-wrap').clientWidth || 600)), H = W < 560 ? Math.round(W * 0.9) : Math.round(W * 0.45);
   const L = 40, Rm = 10, T = 12, B = 24, n = Math.max(1, flDias(d.desde, d.ate));
   const X = (dt) => L + (flDias(d.desde, dt) / n) * (W - L - Rm);
@@ -1313,7 +1325,7 @@ function flDesenhar(aviso) {
     const limite = 30 * W / r.width;
     fl.foco = melhor && dist <= limite ? melhor.id : null;
     $('fl-tip').style.display = 'none';
-    flDesenhar();
+    flSync();
   });
   hit.style.cursor = 'pointer';
   const ch = $('fl-chips');
@@ -1321,7 +1333,7 @@ function flDesenhar(aviso) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'fl-chip' + (fl.foco === it.id ? ' on' : ''); b.setAttribute('aria-pressed', String(fl.foco === it.id));
     const bol = document.createElement('i'); bol.style.background = it.cor; b.append(bol, document.createTextNode(it.nome || '(sem nome)'));
     if (it.novo) { const nv = document.createElement('span'); nv.className = 'fl-novo'; nv.textContent = 'NOVO'; b.append(nv); }
-    b.addEventListener('click', () => { fl.foco = fl.foco === it.id ? null : it.id; flDesenhar(); if (fl.foco) $('fl-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    b.addEventListener('click', () => { fl.foco = fl.foco === it.id ? null : it.id; flSync(); if (fl.foco) $('fl-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     ch.append(b);
   });
   if (fl.foco) flDetalhe(itens.find((x) => x.id === fl.foco));

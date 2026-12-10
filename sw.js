@@ -1,6 +1,6 @@
 // Central de Controle · KC Cursos — service worker das notificações
-// v20 - selecao campanha conjunto anuncios
-// v20 - selecao campanha conjunto anuncios
+// v21 - selecao no flow
+// v21 - selecao no flow
 const PAINEL = 'https://claude.ai/artifact/GL7N1igKBKVusHfB3z379M';
 
 self.addEventListener('install', () => self.skipWaiting());
