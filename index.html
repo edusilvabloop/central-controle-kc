@@ -612,6 +612,19 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
     </div>
   </section>
 
+  <!-- LANCAR -->
+  <section id="tela-lancar" hidden>
+    <div style="display:grid;gap:14px">
+      <section class="card">
+        <div class="cab"><h2>📥 Caixa de entrada</h2><button type="button" class="pill" id="lc-atualizar">Atualizar</button></div>
+        <p class="lbl">Vídeos finais prontos para subir (pasta finais/). Nada vai para a Meta daqui.</p>
+        <label id="lc-drop" style="display:block;border:1px dashed var(--ln);border-radius:12px;padding:16px;text-align:center;margin:10px 0;color:var(--mut);cursor:pointer">Arraste os vídeos aqui ou toque para escolher<br><small>Nome: v1_CLAUDE-GOLD_ADV27.mp4</small><input id="lc-file" type="file" accept="video/mp4" multiple hidden></label>
+        <div id="lc-msg" class="lbl" role="status"></div>
+        <div id="lc-lista"></div>
+      </section>
+    </div>
+  </section>
+
   <!-- TAREFAS -->
   <section id="tela-tarefas" hidden>
     <div style="display:grid;gap:14px" id="tf-wrap">
@@ -732,6 +745,7 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
 <nav class="nav" id="nav" hidden>
   <button type="button" data-tela="painel" aria-current="page"><i>📊</i>Painel</button>
   <button type="button" data-tela="tarefas"><i>✅</i>Tarefas<span class="badge az" id="tf-badge" hidden></span></button>
+  <button type="button" data-tela="lancar"><i>🚀</i>Lançar</button>
   <button type="button" data-tela="decisoes"><i>🧠</i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
   <button type="button" data-tela="recuperar"><i>💸</i>Recuperar</button>
   <button type="button" data-tela="funis"><i>🧭</i>Funis</button>
@@ -767,6 +781,7 @@ function tela(nome) {
   $('tela-decisoes').hidden = nome !== 'decisoes';
   $('tela-tarefas').hidden = nome !== 'tarefas';
   $('tela-funis').hidden = nome !== 'funis';
+  $('tela-lancar').hidden = nome !== 'lancar';
   $('nav').hidden = nome === 'entrar';
   document.querySelectorAll('.nav button').forEach((b) => { if (b.dataset.tela === nome) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
@@ -1536,7 +1551,47 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
 $('recarregar').addEventListener('click', () => { if (!$('tela-funis').hidden) { if (!fn.atual) fnCarregar(); } else if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
-document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); if (b.dataset.tela === 'funis' && !fn.atual) fnCarregar(); }));
+
+const lcRot = { inedito: ['inédito', 'bom'], ja_rodou: ['já rodou', 'ruim'] };
+function lcMsg(t) { $('lc-msg').textContent = t || ''; }
+async function lcCarregar() {
+  lcMsg('Carregando…');
+  try {
+    const j = await chamar('caixa-entrada', { codigo: st.codigo, acao: 'listar' });
+    const el = $('lc-lista'); el.textContent = '';
+    if (!j.itens.length) { const p = document.createElement('p'); p.className = 'lbl'; p.textContent = 'Nenhum vídeo na caixa ainda. Quando o Lume salvar, eles aparecem aqui.'; el.append(p); }
+    for (const i of j.itens) {
+      const row = document.createElement('div'); row.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--ln)';
+      const t = document.createElement('div'); t.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+      const n = document.createElement('b'); n.textContent = i.arquivo; n.style.flex = '1';
+      const bl = document.createElement('span'); bl.className = 'lbl'; bl.textContent = i.bloco || 'sem bloco';
+      const stt = document.createElement('span'); stt.className = 'lbl ' + lcRot[i.status][1]; stt.textContent = lcRot[i.status][0];
+      const lg = document.createElement('span'); lg.className = 'lbl'; lg.textContent = i.legenda ? (i.legenda_aprovada ? 'legenda aprovada' : 'legenda a revisar') : 'sem legenda';
+      const mb = document.createElement('span'); mb.className = 'lbl'; mb.textContent = i.mb + ' MB';
+      t.append(n, bl, stt, lg, mb); row.append(t);
+      if (i.previa_url) { const v = document.createElement('video'); v.src = i.previa_url; v.controls = true; v.preload = 'none'; v.style.cssText = 'width:120px;border-radius:8px;margin-top:8px'; row.append(v); }
+      el.append(row);
+    }
+    lcMsg(j.total + ' vídeo(s) na caixa');
+  } catch (e) { lcMsg(e.message); }
+}
+async function lcEnviar(files) {
+  for (const f of files) {
+    if (!/^v\d+_CLAUDE-GOLD_ADV\d+\.mp4$/.test(f.name)) { lcMsg('Nome inválido: ' + f.name); continue; }
+    try {
+      lcMsg('Enviando ' + f.name + '…');
+      const u = await chamar('caixa-entrada', { codigo: st.codigo, acao: 'upload_url', nome: f.name });
+      const r = await fetch(u.url, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: f });
+      if (!r.ok) throw new Error('Falha no envio de ' + f.name);
+    } catch (e) { lcMsg(e.message); return; }
+  }
+  lcCarregar();
+}
+$('lc-atualizar').addEventListener('click', lcCarregar);
+$('lc-file').addEventListener('change', (e) => lcEnviar([...e.target.files]));
+$('lc-drop').addEventListener('dragover', (e) => e.preventDefault());
+$('lc-drop').addEventListener('drop', (e) => { e.preventDefault(); lcEnviar([...e.dataTransfer.files]); });
+document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); if (b.dataset.tela === 'lancar') lcCarregar(); if (b.dataset.tela === 'funis' && !fn.atual) fnCarregar(); }));
 new ResizeObserver(() => { if (!$('tela-painel').hidden) grafico(); }).observe($('grafico'));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); if (!$('tela-tarefas').hidden) tfCarregar(); });
 setInterval(() => { if (document.visibilityState === 'visible' && st.codigo && !$('tela-painel').hidden) carregar(); }, 120000);
