@@ -629,6 +629,11 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <label class="lbl" style="display:block;margin:8px 0">Início programado (opcional) <input id="lc-inicio" type="datetime-local" style="width:210px"></label>
         <div id="lc-plano"></div>
       </section>
+      <section class="card" id="lc-feitos">
+        <div class="cab"><h2>📋 Lançamentos feitos</h2></div>
+        <p class="lbl">Campanhas já criadas pausadas na Meta.</p>
+        <div id="lc-feitos-lista"></div>
+      </section>
     </div>
   </section>
 
@@ -1562,6 +1567,7 @@ $('recarregar').addEventListener('click', () => { if (!$('tela-funis').hidden) {
 const lcRot = { inedito: ['inédito', 'bom'], ja_rodou: ['já rodou', 'ruim'] };
 function lcMsg(t) { $('lc-msg').textContent = t || ''; }
 async function lcCarregar() {
+  lcFeitos();
   lcMsg('Carregando…');
   try {
     const j = await chamar('caixa-entrada', { codigo: st.codigo, acao: 'listar' });
@@ -1658,6 +1664,30 @@ async function lcLancar(id, p, bt) {
     stt.textContent = 'Ainda processando na Meta. Toque em Lançar de novo para continuar de onde parou.';
   } catch (e) { stt.textContent = '❌ ' + e.message + '\nO que já foi criado fica guardado. Toque em Lançar de novo para continuar.'; }
   bt.textContent = '🚀 Lançar (cria pausado na Meta)'; bt.removeAttribute('aria-busy');
+}
+
+async function lcFeitos() {
+  const el = $('lc-feitos-lista'); if (!el) return;
+  try {
+    const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'listar' });
+    el.textContent = '';
+    const fe = (j.lancamentos || []).filter((x) => x.status === 'enviado_pausado');
+    if (!fe.length) { el.append(lcLin('Nenhum ainda.', 'color:var(--mut)')); return; }
+    for (const x of fe) {
+      const row = document.createElement('div'); row.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px';
+      row.append(lcLin('#' + x.id + ' · ' + x.nome + ' · R$ ' + x.orcamento_diario + '/dia · pausada', 'font-weight:600'));
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pill'; bt.textContent = 'Aplicar ajustes padrão'; bt.style.margin = '6px 0';
+      const msg = lcLin('', 'font-size:13px;white-space:pre-wrap');
+      bt.addEventListener('click', async () => {
+        if (!confirm('Aplicar nesta campanha (continua PAUSADA):\n• 🟢 no nome\n• anunciante e pagador KC CURSOS LTDA nos conjuntos\n• anúncios com vários anunciantes desativado (cria criativo novo e troca nos 9 anúncios)\n\nConfirmar?')) return;
+        bt.textContent = 'Aplicando…'; msg.textContent = '';
+        try { const r = await chamar('lancar-campanha', { codigo: st.codigo, acao: 'ajustar', lancamento_id: x.id, confirmar: true }); msg.textContent = '✅ ' + r.feito.join('\n✅ ') + (r.avisos && r.avisos.length ? '\n⚠️ ' + r.avisos.join('\n⚠️ ') : ''); }
+        catch (e) { msg.textContent = '❌ ' + e.message; }
+        bt.textContent = 'Aplicar ajustes padrão';
+      });
+      row.append(bt, msg); el.append(row);
+    }
+  } catch (e) { el.textContent = e.message; }
 }
 $('lc-previa').addEventListener('click', lcPrevia);
 $('lc-atualizar').addEventListener('click', lcCarregar);
