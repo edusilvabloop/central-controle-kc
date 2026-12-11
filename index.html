@@ -1631,8 +1631,33 @@ async function lcPrevia() {
     box.append(g, lcLin('Destino: ' + p.anuncios[0].link, 'font-size:13px;color:var(--mut);margin-top:10px'));
     for (const w of j.avisos || []) box.append(lcLin('⚠️ ' + w, 'font-size:13px;margin-top:6px'));
     for (const e of j.erros || []) box.append(lcLin('❌ ' + e, 'font-size:13px;margin-top:6px'));
-    box.append(lcLin(j.ok ? 'Prévia conferida. O envio pausado vem na próxima etapa, depois do seu OK.' : 'Há erros acima. Corrija antes de enviar.', 'margin-top:10px;font-weight:600'));
+    box.append(lcLin(j.ok ? 'Prévia conferida. Ao lançar, tudo é criado PAUSADO na Meta. Nada gasta até você mandar ativar.' : 'Há erros acima. Corrija antes de lançar.', 'margin-top:10px;font-weight:600'));
+    if (j.ok) {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pill'; bt.id = 'lc-lancar'; bt.textContent = '🚀 Lançar (cria pausado na Meta)'; bt.style.marginTop = '10px';
+      bt.addEventListener('click', () => lcLancar(j.id, p, bt)); box.append(bt);
+      box.append(lcLin('', 'margin-top:8px;font-size:13px;white-space:pre-wrap')); box.lastChild.id = 'lc-status';
+    }
   } catch (e) { box.textContent = e.message; }
+}
+
+async function lcLancar(id, p, bt) {
+  const ini = $('lc-inicio').value ? new Date($('lc-inicio').value).toISOString() : null;
+  const resumo = 'Criar na Meta, PAUSADA:\n' + p.campanha.nome + '\nR$ ' + p.campanha.orcamento_diario + '/dia · 3 conjuntos · ' + p.anuncios.length + ' anúncios\n' + (ini ? 'Início programado: ' + new Date(ini).toLocaleString('pt-BR') : 'Sem data de início (começa quando você ativar)') + '\n\nConfirmar?';
+  if (!confirm(resumo)) return;
+  bt.textContent = 'Lançando…'; bt.setAttribute('aria-busy', 'true');
+  const stt = $('lc-status');
+  try {
+    for (let n = 0; n < 12; n++) {
+      const j = await chamar('lancar-campanha', { codigo: st.codigo, lancamento_id: id, confirmar: true, inicio: ini });
+      if (j.concluido) {
+        stt.textContent = '✅ Lançado PAUSADO na Meta. Campanha ' + j.campaign_id + '. Nada está gastando. Os vídeos da pasta finais/ foram apagados' + (j.finais_apagados ? '.' : ' (não consegui apagar, avise o Claude).');
+        bt.textContent = 'Lançado'; bt.removeAttribute('aria-busy'); lcCarregar(); return;
+      }
+      stt.textContent = 'Meta processando os vídeos: ' + j.prontos + ' de ' + j.total + '…';
+    }
+    stt.textContent = 'Ainda processando na Meta. Toque em Lançar de novo para continuar de onde parou.';
+  } catch (e) { stt.textContent = '❌ ' + e.message + '\nO que já foi criado fica guardado. Toque em Lançar de novo para continuar.'; }
+  bt.textContent = '🚀 Lançar (cria pausado na Meta)'; bt.removeAttribute('aria-busy');
 }
 $('lc-previa').addEventListener('click', lcPrevia);
 $('lc-atualizar').addEventListener('click', lcCarregar);
