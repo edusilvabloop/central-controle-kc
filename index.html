@@ -622,6 +622,12 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <div id="lc-msg" class="lbl" role="status"></div>
         <div id="lc-lista"></div>
       </section>
+      <section class="card" id="lc-montagem">
+        <div class="cab"><h2>🧩 Montagem 1-3-3</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
+        <p class="lbl">1 campanha, 3 conjuntos, 3 anúncios. Prévia apenas: nada é enviado à Meta.</p>
+        <label class="lbl" style="display:block;margin:8px 0">Orçamento diário (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
+        <div id="lc-plano"></div>
+      </section>
     </div>
   </section>
 
@@ -1587,6 +1593,46 @@ async function lcEnviar(files) {
   }
   lcCarregar();
 }
+
+const LC_GRADE = [
+  { conjunto: 'A CONTA', modelo: 'A CONTA', advs: ['ADV27', 'ADV28', 'ADV29'] },
+  { conjunto: 'HARD SELL', modelo: 'HARD SELL', advs: ['ADV33', 'ADV34', 'ADV35'] },
+  { conjunto: 'CONTRAINTUITIVO', modelo: 'CONTRAINTUITVO', advs: ['ADV37', 'ADV38', 'ADV39'] }
+];
+function lcLin(txt, css) { const d = document.createElement('div'); d.textContent = txt; if (css) d.style.cssText = css; return d; }
+async function lcPrevia() {
+  const box = $('lc-plano'); box.textContent = 'Montando…';
+  try {
+    const cx = await chamar('caixa-entrada', { codigo: st.codigo, acao: 'listar' });
+    const por = new Map(cx.itens.filter((i) => i.versao === 1).map((i) => [i.adv, i]));
+    const falta = LC_GRADE.flatMap((g) => g.advs).filter((x) => !por.has(x));
+    if (falta.length) { box.textContent = 'Faltam na caixa: ' + falta.join(', '); return; }
+    const anuncios = LC_GRADE.flatMap((g) => g.advs.map((x) => { const i = por.get(x); return { nome: 'v1_CLAUDE-GOLD_' + x, conjunto: g.modelo, video_url: i.previa_url, texto: i.legenda, titulo: 'AULA GRATUITA' }; }));
+    const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: '[CA03] GOLD - TESTE 1-3-3 V1 (CBO)', orcamento_diario: Number($('lc-orc').value), anuncios });
+    box.textContent = '';
+    const p = j.plano;
+    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin('R$ ' + p.campanha.orcamento_diario + '/dia · status inicial: PAUSADA · CBO · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 10px'));
+    const g = document.createElement('div'); g.style.cssText = 'display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))';
+    for (const gr of LC_GRADE) {
+      const col = document.createElement('div'); col.style.cssText = 'border:1px solid var(--ln);border-radius:12px;padding:10px';
+      col.append(lcLin(gr.conjunto, 'font-weight:600;margin-bottom:6px'));
+      for (const a of p.anuncios.filter((x) => x.conjunto === gr.modelo)) {
+        const it = document.createElement('div'); it.style.cssText = 'padding:8px 0;border-top:1px solid var(--ln);font-size:13px';
+        it.append(lcLin(a.nome, 'font-weight:600'));
+        const v = document.createElement('video'); v.src = por.get(a.nome.slice(-5)).previa_url; v.controls = true; v.preload = 'none'; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
+        it.append(lcLin('Legenda:', 'color:var(--mut)'), lcLin(a.texto || '(sem legenda)', 'white-space:pre-wrap;margin-bottom:4px'));
+        it.append(lcLin('Título: ' + a.titulo + ' · Botão: Saiba mais · ' + a.video_mb + ' MB', 'color:var(--mut)'));
+        col.append(it);
+      }
+      g.append(col);
+    }
+    box.append(g, lcLin('Destino: ' + p.anuncios[0].link, 'font-size:13px;color:var(--mut);margin-top:10px'));
+    for (const w of j.avisos || []) box.append(lcLin('⚠️ ' + w, 'font-size:13px;margin-top:6px'));
+    for (const e of j.erros || []) box.append(lcLin('❌ ' + e, 'font-size:13px;margin-top:6px'));
+    box.append(lcLin(j.ok ? 'Prévia conferida. O envio pausado vem na próxima etapa, depois do seu OK.' : 'Há erros acima. Corrija antes de enviar.', 'margin-top:10px;font-weight:600'));
+  } catch (e) { box.textContent = e.message; }
+}
+$('lc-previa').addEventListener('click', lcPrevia);
 $('lc-atualizar').addEventListener('click', lcCarregar);
 $('lc-file').addEventListener('change', (e) => lcEnviar([...e.target.files]));
 $('lc-drop').addEventListener('dragover', (e) => e.preventDefault());
