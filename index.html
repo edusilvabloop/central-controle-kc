@@ -623,9 +623,9 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <div id="lc-lista"></div>
       </section>
       <section class="card" id="lc-montagem">
-        <div class="cab"><h2>🧩 Montagem 1-3-3</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
-        <p class="lbl">1 campanha, 3 conjuntos, 3 anúncios. Prévia apenas: nada é enviado à Meta.</p>
-        <label class="lbl" style="display:block;margin:8px 0">Orçamento diário (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
+        <div class="cab"><h2>🧩 Montagem 1-5-3 (ABO)</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
+        <p class="lbl">1 campanha, 5 conjuntos, 14 anúncios. Prévia apenas: nada é enviado à Meta.</p>
+        <label class="lbl" style="display:block;margin:8px 0">Orçamento diário por conjunto (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
         <label class="lbl" style="display:block;margin:8px 0">Início programado (opcional) <input id="lc-inicio" type="datetime-local" style="width:210px"></label>
         <div id="lc-plano"></div>
       </section>
@@ -1602,9 +1602,11 @@ async function lcEnviar(files) {
 }
 
 const LC_GRADE = [
-  { conjunto: 'A CONTA', modelo: 'A CONTA', advs: ['ADV27', 'ADV28', 'ADV29'] },
-  { conjunto: 'HARD SELL', modelo: 'HARD SELL', advs: ['ADV33', 'ADV34', 'ADV35'] },
-  { conjunto: 'CONTRAINTUITIVO', modelo: 'CONTRAINTUITVO', advs: ['ADV37', 'ADV38', 'ADV39'] }
+  { conjunto: 'A CONTA', modelo: 'A CONTA', advs: ['ADV30', 'ADV32', 'ADV13'] },
+  { conjunto: 'HARD SELL', modelo: 'HARD SELL', advs: ['ADV36', 'ADV19', 'ADV20'] },
+  { conjunto: 'CONTRAINTUITIVO', modelo: 'CONTRAINTUITVO', advs: ['ADV25', 'ADV26'] },
+  { conjunto: 'DOR', modelo: 'A CONTA', advs: ['ADV40', 'ADV41', 'ADV42'] },
+  { conjunto: 'CURSO CARÍSSIMO', modelo: 'A CONTA', advs: ['ADV43', 'ADV44', 'ADV45'] }
 ];
 function lcLin(txt, css) { const d = document.createElement('div'); d.textContent = txt; if (css) d.style.cssText = css; return d; }
 async function lcPrevia() {
@@ -1614,16 +1616,16 @@ async function lcPrevia() {
     const por = new Map(cx.itens.filter((i) => i.versao === 1).map((i) => [i.adv, i]));
     const falta = LC_GRADE.flatMap((g) => g.advs).filter((x) => !por.has(x));
     if (falta.length) { box.textContent = 'Faltam na caixa: ' + falta.join(', '); return; }
-    const anuncios = LC_GRADE.flatMap((g) => g.advs.map((x) => { const i = por.get(x); return { nome: 'v1_CLAUDE-GOLD_' + x, conjunto: g.modelo, video_url: i.previa_url, texto: i.legenda, titulo: 'AULA GRATUITA' }; }));
-    const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: '[CA03] GOLD - TESTE 1-3-3 V1 (CBO)', orcamento_diario: Number($('lc-orc').value), anuncios });
+    const anuncios = LC_GRADE.flatMap((g) => g.advs.map((x) => { const i = por.get(x); return { nome: 'v1_CLAUDE-GOLD_' + x, conjunto: g.conjunto, video_url: i.previa_url, texto: i.legenda, titulo: 'AULA GRATUITA' }; }));
+    const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: '[CA03] GOLD - TESTE 1-5-3 V1 (ABO)', abo: true, conjuntos: LC_GRADE.map((g) => ({ nome: g.conjunto, modelo: g.modelo })), orcamento_diario: Number($('lc-orc').value), anuncios });
     box.textContent = '';
     const p = j.plano;
-    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin('R$ ' + p.campanha.orcamento_diario + '/dia · status inicial: PAUSADA · CBO · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 4px'), lcLin($('lc-inicio').value ? 'Início programado: ' + new Date($('lc-inicio').value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' (horário de Brasília)' : 'Início: ao ativar (sem data programada)', 'font-size:13px;color:var(--mut);margin-bottom:10px'));
+    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin((p.campanha.abo ? 'R$ ' + p.campanha.orcamento_diario + '/dia por conjunto · total R$ ' + p.campanha.orcamento_total + '/dia · ABO' : 'R$ ' + p.campanha.orcamento_diario + '/dia · CBO') + ' · status inicial: PAUSADA · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 4px'), lcLin($('lc-inicio').value ? 'Início programado: ' + new Date($('lc-inicio').value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' (horário de Brasília)' : 'Início: ao ativar (sem data programada)', 'font-size:13px;color:var(--mut);margin-bottom:10px'));
     const g = document.createElement('div'); g.style.cssText = 'display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))';
     for (const gr of LC_GRADE) {
       const col = document.createElement('div'); col.style.cssText = 'border:1px solid var(--ln);border-radius:12px;padding:10px';
       col.append(lcLin(gr.conjunto, 'font-weight:600;margin-bottom:6px'));
-      for (const a of p.anuncios.filter((x) => x.conjunto === gr.modelo)) {
+      for (const a of p.anuncios.filter((x) => x.conjunto === gr.conjunto)) {
         const it = document.createElement('div'); it.style.cssText = 'padding:8px 0;border-top:1px solid var(--ln);font-size:13px';
         it.append(lcLin(a.nome, 'font-weight:600'));
         const v = document.createElement('video'); v.src = por.get(a.nome.slice(-5)).previa_url + '#t=0.1'; v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
