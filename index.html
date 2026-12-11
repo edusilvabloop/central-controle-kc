@@ -626,6 +626,7 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <div class="cab"><h2>🧩 Montagem 1-3-3</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
         <p class="lbl">1 campanha, 3 conjuntos, 3 anúncios. Prévia apenas: nada é enviado à Meta.</p>
         <label class="lbl" style="display:block;margin:8px 0">Orçamento diário (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
+        <label class="lbl" style="display:block;margin:8px 0">Início programado (opcional) <input id="lc-inicio" type="datetime-local" style="width:210px"></label>
         <div id="lc-plano"></div>
       </section>
     </div>
@@ -1575,7 +1576,7 @@ async function lcCarregar() {
       const lg = document.createElement('span'); lg.className = 'lbl'; lg.textContent = i.legenda ? (i.legenda_aprovada ? 'legenda aprovada' : 'legenda a revisar') : 'sem legenda';
       const mb = document.createElement('span'); mb.className = 'lbl'; mb.textContent = i.mb + ' MB';
       t.append(n, bl, stt, lg, mb); row.append(t);
-      if (i.previa_url) { const v = document.createElement('video'); v.src = i.previa_url; v.controls = true; v.preload = 'none'; v.style.cssText = 'width:120px;border-radius:8px;margin-top:8px'; row.append(v); }
+      if (i.previa_url) { const v = document.createElement('video'); v.src = i.previa_url + '#t=0.1'; v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.style.cssText = 'width:120px;border-radius:8px;margin-top:8px'; row.append(v); }
       el.append(row);
     }
     lcMsg(j.total + ' vídeo(s) na caixa');
@@ -1611,7 +1612,7 @@ async function lcPrevia() {
     const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: '[CA03] GOLD - TESTE 1-3-3 V1 (CBO)', orcamento_diario: Number($('lc-orc').value), anuncios });
     box.textContent = '';
     const p = j.plano;
-    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin('R$ ' + p.campanha.orcamento_diario + '/dia · status inicial: PAUSADA · CBO · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 10px'));
+    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin('R$ ' + p.campanha.orcamento_diario + '/dia · status inicial: PAUSADA · CBO · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 4px'), lcLin($('lc-inicio').value ? 'Início programado: ' + new Date($('lc-inicio').value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' (horário de Brasília)' : 'Início: ao ativar (sem data programada)', 'font-size:13px;color:var(--mut);margin-bottom:10px'));
     const g = document.createElement('div'); g.style.cssText = 'display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))';
     for (const gr of LC_GRADE) {
       const col = document.createElement('div'); col.style.cssText = 'border:1px solid var(--ln);border-radius:12px;padding:10px';
@@ -1619,8 +1620,9 @@ async function lcPrevia() {
       for (const a of p.anuncios.filter((x) => x.conjunto === gr.modelo)) {
         const it = document.createElement('div'); it.style.cssText = 'padding:8px 0;border-top:1px solid var(--ln);font-size:13px';
         it.append(lcLin(a.nome, 'font-weight:600'));
-        const v = document.createElement('video'); v.src = por.get(a.nome.slice(-5)).previa_url; v.controls = true; v.preload = 'none'; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
+        const v = document.createElement('video'); v.src = por.get(a.nome.slice(-5)).previa_url + '#t=0.1'; v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
         it.append(lcLin('Legenda:', 'color:var(--mut)'), lcLin(a.texto || '(sem legenda)', 'white-space:pre-wrap;margin-bottom:4px'));
+        it.append(lcLin(a.utm ? 'UTM: ' + a.utm : '❌ SEM UTM neste anúncio', 'color:var(--mut);word-break:break-all;margin-bottom:4px'));
         it.append(lcLin('Título: ' + a.titulo + ' · Botão: Saiba mais · ' + a.video_mb + ' MB', 'color:var(--mut)'));
         col.append(it);
       }
