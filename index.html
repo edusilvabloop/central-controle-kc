@@ -1678,8 +1678,29 @@ async function lcFeitos() {
   try {
     const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'listar' });
     el.textContent = '';
+    const inc = (j.lancamentos || []).filter((x) => x.status === 'enviando' || x.status === 'erro');
+    for (const x of inc) {
+      const row = document.createElement('div'); row.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px';
+      row.append(lcLin('⚠️ #' + x.id + ' · ' + x.nome + ' · lançamento incompleto', 'font-weight:600'));
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pill'; bt.textContent = 'Continuar de onde parou'; bt.style.margin = '6px 0';
+      const msg = lcLin('Só cria o que falta, em PAUSADO. Não duplica o que já existe.', 'font-size:13px;white-space:pre-wrap;color:var(--mut)');
+      bt.addEventListener('click', async () => {
+        if (!confirm('Continuar o lançamento #' + x.id + '?\nCria só o que falta (anúncios pendentes), em PAUSADO.')) return;
+        bt.textContent = 'Continuando…'; bt.setAttribute('aria-busy', 'true');
+        try {
+          for (let n = 0; n < 12; n++) {
+            const r = await chamar('lancar-campanha', { codigo: st.codigo, lancamento_id: x.id, confirmar: true });
+            if (r.concluido) { msg.textContent = '✅ Completo. Os anúncios novos estão PAUSADOS na Meta.'; bt.textContent = 'Completo'; bt.removeAttribute('aria-busy'); return; }
+            msg.textContent = 'Meta processando os vídeos: ' + r.prontos + ' de ' + r.total + '…';
+          }
+          msg.textContent = 'Ainda processando. Toque de novo para continuar.';
+        } catch (e) { msg.textContent = '❌ ' + e.message + '\nO que já foi criado fica guardado. Toque de novo para continuar.'; }
+        bt.textContent = 'Continuar de onde parou'; bt.removeAttribute('aria-busy');
+      });
+      row.append(bt, msg); el.append(row);
+    }
     const fe = (j.lancamentos || []).filter((x) => x.status === 'enviado_pausado');
-    if (!fe.length) { el.append(lcLin('Nenhum ainda.', 'color:var(--mut)')); return; }
+    if (!fe.length && !inc.length) { el.append(lcLin('Nenhum ainda.', 'color:var(--mut)')); return; }
     for (const x of fe) {
       const row = document.createElement('div'); row.style.cssText = 'padding:8px 0;border-bottom:1px solid var(--ln);font-size:14px';
       row.append(lcLin('#' + x.id + ' · ' + x.nome + ' · R$ ' + x.orcamento_diario + '/dia · pausada', 'font-weight:600'));
