@@ -623,9 +623,9 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
         <div id="lc-lista"></div>
       </section>
       <section class="card" id="lc-montagem">
-        <div class="cab"><h2>🧩 Montagem 1-5-3 (ABO)</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
-        <p class="lbl">1 campanha, 5 conjuntos, 14 anúncios. Prévia apenas: nada é enviado à Meta.</p>
-        <label class="lbl" style="display:block;margin:8px 0">Orçamento diário por conjunto (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
+        <div class="cab"><h2>🧩 Montagem das campanhas 1-3-3 (CBO)</h2><button type="button" class="pill" id="lc-previa">Montar prévia</button></div>
+        <p class="lbl">2 campanhas 1-3-3 em CBO (3 conjuntos, um por gancho, 3 anúncios v1/v2/v3 cada). Prévia apenas: nada é enviado à Meta.</p>
+        <label class="lbl" style="display:block;margin:8px 0">Orçamento diário da campanha (R$) <input id="lc-orc" type="number" inputmode="decimal" min="1" step="1" value="125" style="width:90px"></label>
         <label class="lbl" style="display:block;margin:8px 0">Início programado (opcional) <input id="lc-inicio" type="datetime-local" style="width:210px"></label>
         <div id="lc-plano"></div>
       </section>
@@ -1601,59 +1601,64 @@ async function lcEnviar(files) {
   lcCarregar();
 }
 
-const LC_GRADE = [
-  { conjunto: 'A CONTA', modelo: 'A CONTA', advs: ['ADV30', 'ADV32', 'ADV13'] },
-  { conjunto: 'HARD SELL', modelo: 'HARD SELL', advs: ['ADV36', 'ADV19', 'ADV20'] },
-  { conjunto: 'CONTRAINTUITIVO', modelo: 'CONTRAINTUITVO', advs: ['ADV25', 'ADV26'] },
-  { conjunto: 'DOR', modelo: 'A CONTA', advs: ['ADV40', 'ADV41', 'ADV42'] },
-  { conjunto: 'CURSO CARÍSSIMO', modelo: 'A CONTA', advs: ['ADV43', 'ADV44', 'ADV45'] }
+const lcVs = (suf) => [1, 2, 3].map((v) => 'v' + v + '_CLAUDE-GOLD_' + suf);
+const LC_RODADAS = [
+  { nome: '[CA03] GOLD - 14/DEZEMBRO 01 (CBO)', conjuntos: ['ADV46', 'ADV47', 'ADV48'].map((x) => ({ conjunto: 'HARDSELL (' + x + ')', modelo: 'HARD SELL', arqs: lcVs(x) })) },
+  { nome: '[CA03] GOLD - 14/DEZEMBRO 02 (CBO)', conjuntos: ['ADV49', 'ADV50', 'ADV51'].map((x) => ({ conjunto: 'HARDSELL (' + x + ')', modelo: 'HARD SELL', arqs: lcVs(x) })) }
 ];
 function lcLin(txt, css) { const d = document.createElement('div'); d.textContent = txt; if (css) d.style.cssText = css; return d; }
 async function lcPrevia() {
   const box = $('lc-plano'); box.textContent = 'Montando…';
   try {
     const cx = await chamar('caixa-entrada', { codigo: st.codigo, acao: 'listar' });
-    const por = new Map(cx.itens.filter((i) => i.versao === 1).map((i) => [i.adv, i]));
-    const falta = LC_GRADE.flatMap((g) => g.advs).filter((x) => !por.has(x));
-    if (falta.length) { box.textContent = 'Faltam na caixa: ' + falta.join(', '); return; }
-    const anuncios = LC_GRADE.flatMap((g) => g.advs.map((x) => { const i = por.get(x); return { nome: 'v1_CLAUDE-GOLD_' + x, conjunto: g.conjunto, video_url: i.previa_url, texto: i.legenda, titulo: 'AULA GRATUITA' }; }));
-    const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: '[CA03] GOLD - TESTE 1-5-3 V1 (ABO)', abo: true, conjuntos: LC_GRADE.map((g) => ({ nome: g.conjunto, modelo: g.modelo })), orcamento_diario: Number($('lc-orc').value), anuncios });
+    const por = new Map(cx.itens.map((i) => [i.arquivo.replace(/\.mp4$/i, ''), i]));
     box.textContent = '';
-    const p = j.plano;
-    box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin((p.campanha.abo ? 'R$ ' + p.campanha.orcamento_diario + '/dia por conjunto · total R$ ' + p.campanha.orcamento_total + '/dia · ABO' : 'R$ ' + p.campanha.orcamento_diario + '/dia · CBO') + ' · status inicial: PAUSADA · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 4px'), lcLin($('lc-inicio').value ? 'Início programado: ' + new Date($('lc-inicio').value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' (horário de Brasília)' : 'Início: ao ativar (sem data programada)', 'font-size:13px;color:var(--mut);margin-bottom:10px'));
-    const g = document.createElement('div'); g.style.cssText = 'display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))';
-    for (const gr of LC_GRADE) {
-      const col = document.createElement('div'); col.style.cssText = 'border:1px solid var(--ln);border-radius:12px;padding:10px';
-      col.append(lcLin(gr.conjunto, 'font-weight:600;margin-bottom:6px'));
-      for (const a of p.anuncios.filter((x) => x.conjunto === gr.conjunto)) {
-        const it = document.createElement('div'); it.style.cssText = 'padding:8px 0;border-top:1px solid var(--ln);font-size:13px';
-        it.append(lcLin(a.nome, 'font-weight:600'));
-        const v = document.createElement('video'); v.src = por.get(a.nome.slice(-5)).previa_url + '#t=0.1'; v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
-        it.append(lcLin('Legenda:', 'color:var(--mut)'), lcLin(a.texto || '(sem legenda)', 'white-space:pre-wrap;margin-bottom:4px'));
-        it.append(lcLin(a.utm ? 'UTM: ' + a.utm : '❌ SEM UTM neste anúncio', 'color:var(--mut);word-break:break-all;margin-bottom:4px'));
-        it.append(lcLin('Título: ' + a.titulo + ' · Botão: Saiba mais · ' + a.video_mb + ' MB', 'color:var(--mut)'));
-        col.append(it);
-      }
-      g.append(col);
-    }
-    box.append(g, lcLin('Destino: ' + p.anuncios[0].link, 'font-size:13px;color:var(--mut);margin-top:10px'));
-    for (const w of j.avisos || []) box.append(lcLin('⚠️ ' + w, 'font-size:13px;margin-top:6px'));
-    for (const e of j.erros || []) box.append(lcLin('❌ ' + e, 'font-size:13px;margin-top:6px'));
-    box.append(lcLin(j.ok ? 'Prévia conferida. Ao lançar, tudo é criado PAUSADO na Meta. Nada gasta até você mandar ativar.' : 'Há erros acima. Corrija antes de lançar.', 'margin-top:10px;font-weight:600'));
-    if (j.ok) {
-      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pill'; bt.id = 'lc-lancar'; bt.textContent = '🚀 Lançar (cria pausado na Meta)'; bt.style.marginTop = '10px';
-      bt.addEventListener('click', () => lcLancar(j.id, p, bt)); box.append(bt);
-      box.append(lcLin('', 'margin-top:8px;font-size:13px;white-space:pre-wrap')); box.lastChild.id = 'lc-status';
+    for (const rod of LC_RODADAS) {
+      const sub = document.createElement('div'); sub.style.cssText = 'border-top:2px solid var(--ln);padding-top:12px;margin-top:14px';
+      box.append(sub);
+      await lcPreviaRodada(rod, por, sub);
     }
   } catch (e) { box.textContent = e.message; }
 }
+async function lcPreviaRodada(rod, por, box) {
+  const nomes = rod.conjuntos.flatMap((c) => c.arqs);
+  const falta = nomes.filter((x) => !por.has(x));
+  if (falta.length) { box.append(lcLin('❌ ' + rod.nome + ': faltam na caixa: ' + falta.join(', '), 'font-weight:600')); return; }
+  const anuncios = rod.conjuntos.flatMap((c) => c.arqs.map((x) => { const i = por.get(x); return { nome: x, conjunto: c.conjunto, video_url: i.previa_url, texto: i.legenda, titulo: 'AULA GRATUITA' }; }));
+  const j = await chamar('subir-campanha', { codigo: st.codigo, acao: 'previa', produto: 'gold', modelo: 'teste', nome: rod.nome, abo: false, conjuntos: rod.conjuntos.map((c) => ({ nome: c.conjunto, modelo: c.modelo })), orcamento_diario: Number($('lc-orc').value), anuncios });
+  const p = j.plano;
+  box.append(lcLin(p.campanha.nome, 'font-weight:600'), lcLin((p.campanha.abo ? 'R$ ' + p.campanha.orcamento_diario + '/dia por conjunto · total R$ ' + p.campanha.orcamento_total + '/dia · ABO' : 'R$ ' + p.campanha.orcamento_diario + '/dia · CBO') + ' · ' + p.conjuntos.length + ' conjuntos · ' + p.anuncios.length + ' anúncios · status inicial: PAUSADA · objetivo ' + p.campanha.objetivo + ' · evento Compra', 'font-size:13px;color:var(--mut);margin:4px 0 4px'), lcLin($('lc-inicio').value ? 'Início programado: ' + new Date($('lc-inicio').value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) + ' (horário de Brasília)' : 'Início: ao ativar (sem data programada)', 'font-size:13px;color:var(--mut);margin-bottom:10px'));
+  const g = document.createElement('div'); g.style.cssText = 'display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))';
+  for (const gr of rod.conjuntos) {
+    const col = document.createElement('div'); col.style.cssText = 'border:1px solid var(--ln);border-radius:12px;padding:10px';
+    col.append(lcLin(gr.conjunto, 'font-weight:600;margin-bottom:6px'));
+    for (const a of p.anuncios.filter((x) => x.conjunto === gr.conjunto)) {
+      const it = document.createElement('div'); it.style.cssText = 'padding:8px 0;border-top:1px solid var(--ln);font-size:13px';
+      it.append(lcLin(a.nome, 'font-weight:600'));
+      const v = document.createElement('video'); v.src = por.get(a.nome).previa_url + '#t=0.1'; v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.style.cssText = 'width:100%;max-width:140px;border-radius:8px;margin:6px 0'; it.append(v);
+      it.append(lcLin('Legenda:', 'color:var(--mut)'), lcLin(a.texto || '(sem legenda)', 'white-space:pre-wrap;margin-bottom:4px'));
+      it.append(lcLin(a.utm ? 'UTM: ' + a.utm : '❌ SEM UTM neste anúncio', 'color:var(--mut);word-break:break-all;margin-bottom:4px'));
+      it.append(lcLin('Título: ' + a.titulo + ' · Botão: Saiba mais · ' + a.video_mb + ' MB', 'color:var(--mut)'));
+      col.append(it);
+    }
+    g.append(col);
+  }
+  box.append(g, lcLin('Destino: ' + p.anuncios[0].link, 'font-size:13px;color:var(--mut);margin-top:10px'));
+  for (const w of j.avisos || []) box.append(lcLin('⚠️ ' + w, 'font-size:13px;margin-top:6px'));
+  for (const e of j.erros || []) box.append(lcLin('❌ ' + e, 'font-size:13px;margin-top:6px'));
+  box.append(lcLin(j.ok ? 'Prévia conferida. Ao lançar, tudo é criado PAUSADO na Meta. Nada gasta até você mandar ativar.' : 'Há erros acima. Corrija antes de lançar.', 'margin-top:10px;font-weight:600'));
+  if (j.ok) {
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'pill'; bt.textContent = '🚀 Lançar (cria pausado na Meta)'; bt.style.marginTop = '10px';
+    const stt = lcLin('', 'margin-top:8px;font-size:13px;white-space:pre-wrap');
+    bt.addEventListener('click', () => lcLancar(j.id, p, bt, stt)); box.append(bt, stt);
+  }
+}
 
-async function lcLancar(id, p, bt) {
+async function lcLancar(id, p, bt, stt) {
   const ini = $('lc-inicio').value ? new Date($('lc-inicio').value).toISOString() : null;
-  const resumo = 'Criar na Meta, PAUSADA:\n' + p.campanha.nome + '\nR$ ' + p.campanha.orcamento_diario + '/dia · 3 conjuntos · ' + p.anuncios.length + ' anúncios\n' + (ini ? 'Início programado: ' + new Date(ini).toLocaleString('pt-BR') : 'Sem data de início (começa quando você ativar)') + '\n\nConfirmar?';
+  const resumo = 'Criar na Meta, PAUSADA:\n' + p.campanha.nome + '\nR$ ' + p.campanha.orcamento_diario + (p.campanha.abo ? '/dia por conjunto' : '/dia na campanha (CBO)') + ' · ' + p.conjuntos.length + ' conjuntos · ' + p.anuncios.length + ' anúncios\n' + (ini ? 'Início programado: ' + new Date(ini).toLocaleString('pt-BR') : 'Sem data de início (começa quando você ativar)') + '\n\nConfirmar?';
   if (!confirm(resumo)) return;
   bt.textContent = 'Lançando…'; bt.setAttribute('aria-busy', 'true');
-  const stt = $('lc-status');
   try {
     for (let n = 0; n < 12; n++) {
       const j = await chamar('lancar-campanha', { codigo: st.codigo, lancamento_id: id, confirmar: true, inicio: ini });
