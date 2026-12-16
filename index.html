@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Central KC">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0A0E13">
+<meta name="theme-color" content="#07090C">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
 :root{--bg:#0A0E13;--p:#111821;--p2:#0D131A;--ln:#1E2935;--ink:#E9EEF4;--mut:#8B98A9;--ok:#22C55E;--oks:rgba(34,197,94,.14);--bad:#F04438;--bads:rgba(240,68,56,.14);--gas:#5B8DEF;--warn:#F5B83D;--warns:rgba(245,184,61,.14)}
@@ -376,6 +376,68 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
 .fl-ref i{width:18px;border-top:2px dashed currentColor;flex:none}
 .fl-ref[aria-pressed=true]{color:var(--ink);border-color:rgba(255,255,255,.35);background:#1d2733}
 .fl-ref[aria-pressed=false] i{opacity:.35}
+
+/* ===== Tema 2026-12 · vidro escuro + verde-limão ===== */
+:root{--bg:#07090C;--p:#10151B;--p2:rgba(255,255,255,.04);--ln:rgba(255,255,255,.08);--ink:#F2F5F8;--mut:#8A94A3;--ok:#B8F35A;--oks:rgba(184,243,90,.14);--bad:#FF5A6A;--bads:rgba(255,90,106,.14);--warn:#F7C04A;--warns:rgba(247,192,74,.14);--gl1:rgba(255,255,255,.055);--gl2:rgba(255,255,255,.02)}
+body{background:var(--bg) radial-gradient(900px 520px at 12% -8%,rgba(184,243,90,.09),transparent 60%) no-repeat,var(--bg) radial-gradient(700px 520px at 100% 0%,rgba(91,141,239,.07),transparent 60%) no-repeat;background-attachment:fixed;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.card,.dc{background:linear-gradient(180deg,var(--gl1),var(--gl2));border:1px solid var(--ln);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h2{font-weight:600;letter-spacing:-.005em}
+.ic{border-radius:999px;background:var(--p2)}
+/* período em barra única */
+#periodo{gap:4px;padding:4px;border-radius:999px;background:var(--p2);border:1px solid var(--ln);justify-self:start;max-width:100%}
+#periodo .pill[aria-pressed=true]{background:#fff;color:#0B0D10}
+#periodo .pill{border:0;background:transparent;min-height:36px;font-size:13.5px}
+.pill[aria-pressed=true],.tab[aria-selected=true]{background:#fff;color:#0B0D10;border-color:#fff}
+.tab{border-radius:999px;background:var(--p2)}
+/* produtos como cartões */
+.seg{gap:12px;background:transparent;border:0;padding:0}
+.seg button{min-height:68px;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(180deg,var(--gl1),var(--gl2));color:var(--ink);font-size:15px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 16px;text-align:left;line-height:1.2}
+.seg button::after{font-size:12px;font-weight:400;color:var(--mut);margin-top:3px}
+.seg button[data-g=todos]::after{content:'Visão geral'}
+.seg button[data-g=gold]::after{content:'Conta 03 · Digital'}
+.seg button[data-g=headspa]::after{content:'Conta 01'}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgba(184,243,90,.13),rgba(184,243,90,.03));border-color:rgba(184,243,90,.45);color:var(--ink)}
+@media(max-width:560px){.seg{gap:8px}.seg button{min-height:58px;padding:8px 12px;font-size:13.5px}.seg button::after{display:none}}
+/* lucro em destaque */
+.lucro{padding:22px}
+.lucro::before{background:radial-gradient(620px 260px at 85% 115%,var(--glow,transparent),transparent 70%)}
+.lucro.pos{--glow:rgba(184,243,90,.24);border-color:rgba(184,243,90,.30);background:linear-gradient(180deg,rgba(184,243,90,.10),var(--gl2))}
+.lucro.neg{--glow:rgba(255,90,106,.26);border-color:rgba(255,90,106,.35);background:linear-gradient(180deg,rgba(255,90,106,.12),var(--gl2))}
+.lucro .mega{letter-spacing:-.03em}
+.lucro .mega.pos-t,.lucro .mega.neg-t{color:var(--ink)}
+.lucro.neg .mega{color:#FFB3BB}
+.spark{position:relative;display:block;width:100%;height:84px;margin:12px 0 0}
+.trilho{background:rgba(255,255,255,.06)}
+.meta{border-color:rgba(184,243,90,.18);background:linear-gradient(180deg,rgba(184,243,90,.06),var(--gl2) 70%)}
+.mbox,.mini div,.fn-split div{background:var(--p2);border:1px solid var(--ln);border-radius:14px}
+.mbar{background:rgba(255,255,255,.07)}
+.val{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.chip{background:var(--p2)}
+.acao,.grade button{border-radius:14px;background:var(--p2)}
+.btn{border-radius:14px;color:#0B1200}
+.medidor{background:linear-gradient(90deg,var(--bad) 0 33%,var(--warn) 33% 66%,var(--ok) 66% 100%)}
+.agulha{box-shadow:0 0 0 3px var(--bg)}
+.tip,.fl-tip{background:#151A21}
+/* menu: flutuante no celular */
+.nav{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);border-radius:24px;border:1px solid var(--ln);background:rgba(18,22,28,.86);padding:6px;gap:2px}
+.nav button{border-radius:18px;min-height:54px;font-size:10.5px;gap:3px;padding:0 2px;min-width:0}
+.nav button i svg{width:21px;height:21px;display:block}
+.nav button[aria-current=page]{background:var(--ok);color:#0B1200;box-shadow:none}
+.nav .badge{background:var(--warn);color:#2A1C00}
+.nav-marca{display:none}
+/* menu: lateral no computador */
+@media(min-width:1000px){
+ body:has(.nav:not([hidden])){padding-left:236px}
+ body:has(.nav:not([hidden])) .topo .marca{visibility:hidden}
+ .nav{left:0;right:auto;top:0;bottom:0;width:236px;border-radius:0;border:0;border-right:1px solid var(--ln);background:rgba(255,255,255,.015);flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:22px 14px}
+ .nav-marca{display:flex;align-items:center;gap:10px;margin:0 6px 20px}
+ .nav-marca img{width:36px;height:36px;border-radius:10px}
+ .nav-marca b{display:block;font-size:14.5px;line-height:1.15}.nav-marca span{font-size:12px;color:var(--mut)}
+ .nav button{flex:none;max-width:none;min-height:44px;flex-direction:row;justify-content:flex-start;gap:11px;padding:0 12px;font-size:14px;border-radius:12px}
+ .nav button[aria-current=page]{font-weight:600}
+ .nav .badge{position:static;margin-left:auto}
+ .nav button:not([aria-current]):hover{background:rgba(255,255,255,.05);color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -449,6 +511,7 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
           <div class="l1"><span class="lbl" id="t-periodo">Lucro</span><span class="st pos" id="st-pos" hidden>▲ Lucrando</span><span class="st neg" id="st-neg" hidden>▼ No prejuízo</span></div>
           <div class="mega" id="v-lucro">—</div>
           <span class="delta" id="d-lucro"></span>
+          <svg class="spark" id="spark" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
           <div class="cascata">
             <div class="linha"><span>Faturamento</span><span class="trilho"><span class="barra" id="b-fat"></span></span><span class="num" id="q-fat">—</span></div>
             <div class="linha"><span>− Imposto (6%)</span><span class="trilho"><span class="barra" id="b-imp"></span></span><span class="num" id="q-imp">—</span></div>
@@ -755,13 +818,14 @@ tr.sel-on td{background:rgba(59,130,246,.10)}
 </div>
 
 <nav class="nav" id="nav" hidden>
-  <button type="button" data-tela="painel" aria-current="page"><i>📊</i>Painel</button>
-  <button type="button" data-tela="tarefas"><i>✅</i>Tarefas<span class="badge az" id="tf-badge" hidden></span></button>
-  <button type="button" data-tela="lancar"><i>🚀</i>Lançar</button>
-  <button type="button" data-tela="decisoes"><i>🧠</i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
-  <button type="button" data-tela="recuperar"><i>💸</i>Recuperar</button>
-  <button type="button" data-tela="funis"><i>🧭</i>Funis</button>
-  <button type="button" data-tela="notif"><i>🔔</i>Avisos</button>
+  <div class="nav-marca"><img src="icon-192.png" alt=""><div><b>Central de Controle</b><span>KC Cursos</span></div></div>
+  <button type="button" data-tela="painel" aria-current="page"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></i>Painel</button>
+  <button type="button" data-tela="tarefas"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i>Tarefas<span class="badge az" id="tf-badge" hidden></span></button>
+  <button type="button" data-tela="lancar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></i>Lançar</button>
+  <button type="button" data-tela="decisoes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
+  <button type="button" data-tela="recuperar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></i>Recuperar</button>
+  <button type="button" data-tela="funis"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></i>Funis</button>
+  <button type="button" data-tela="notif"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i>Avisos</button>
 </nav>
 
 <script>
@@ -877,6 +941,7 @@ function desenhar() {
   };
   delta('d-lucro', 'lucro', true, (v) => brl.format(v)); delta('d-fat', 'faturamento', true, (v) => brl.format(v)); delta('d-gasto', 'gasto', null, (v) => brl.format(v));
   delta('d-vendas', 'aprovadas', true, (v) => num.format(v)); delta('d-roas', 'roas', true, (v) => dec.format(v)); delta('d-cpa', 'cpa', false, (v) => brl.format(v));
+  spark();
   metaCard(a);
   funil(); selAtualizar(); produtos(); grafico();
 }
@@ -897,7 +962,7 @@ function funil() {
   const pct = (x, y) => (y > 0 && x != null) ? (x / y) * 100 : null;
   const fp = (v) => v == null ? '—' : (v < 10 ? dec.format(v) : num.format(Math.round(v))) + '%';
   // azul → verde (conversão)
-  const cores = ['#4F6BF5', '#5E7CEB', '#6E8FD8', '#3FA9A0', '#22C55E'];
+  const cores = ['#4F6BF5', '#5E7CEB', '#6E8FD8', '#5FB59A', '#8CCB4E'];
   const larg = [100, 84, 68, 54, 42]; // larguras do funil (%), topo → fundo
   const cp = (w1, w2) => 'polygon(' + (50 - w1 / 2) + '% 0,' + (50 + w1 / 2) + '% 0,' + (50 + w2 / 2) + '% 100%,' + (50 - w2 / 2) + '% 100%)';
   const pas = [];
@@ -980,6 +1045,21 @@ function metaCard(a) {
 }
 
 const compacto = (v) => (Math.abs(v) >= 1000 ? (v < 0 ? '−' : '') + 'R$ ' + (Math.abs(v) / 1000).toFixed(Math.abs(v) >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)));
+function spark() {
+  const sv = $('spark'), rows = (st.dados && st.dados.diario) || [];
+  sv.replaceChildren(); sv.toggleAttribute('hidden', rows.length < 2); if (rows.length < 2) return;
+  const vs = rows.map((r) => r.faturamento || 0), mx = Math.max(...vs, 1), W = 400, H = 84;
+  const pts = vs.map((v, i) => [i / (vs.length - 1) * W, H - 6 - (v / mx) * (H - 16)]);
+  const neg = sv.closest('.lucro').classList.contains('neg'), cor = neg ? '#FF5A6A' : '#B8F35A';
+  const NS = 'http://www.w3.org/2000/svg', mk = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); sv.append(e); return e; };
+  const g = mk('linearGradient', { id: 'spg', x1: 0, y1: 0, x2: 0, y2: 1 });
+  [[0, .42], [1, 0]].forEach(([o, a]) => { const st2 = document.createElementNS(NS, 'stop'); st2.setAttribute('offset', o); st2.setAttribute('stop-color', cor); st2.setAttribute('stop-opacity', a); g.append(st2); });
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  mk('path', { d: d + ' L' + W + ' ' + H + ' L0 ' + H + 'Z', fill: 'url(#spg)' });
+  mk('path', { d, fill: 'none', stroke: cor, 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' });
+  const t = mk('title', {}); t.textContent = 'Faturamento por dia no período';
+}
+
 function grafico() {
   const svg = $('svg'), tip = $('tip'), el = $('grafico');
   const rows = (st.dados && st.dados.diario) || [];
