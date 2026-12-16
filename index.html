@@ -438,6 +438,41 @@ h2{font-weight:600;letter-spacing:-.005em}
  .nav .badge{position:static;margin-left:auto}
  .nav button:not([aria-current]):hover{background:rgba(255,255,255,.05);color:var(--ink)}
 }
+
+/* layout do painel (igual à prévia) */
+.pn-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 16px;flex-wrap:wrap}
+.pn-h1{font-size:26px;margin:0;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.pn-sub{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.pn-top #periodo{justify-self:auto}
+.pn-l1{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.pn-l2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.lucro .l1{justify-content:space-between}
+.lucro .st{font-size:13px;padding:6px 12px;white-space:nowrap}
+.lucro{display:flex;flex-direction:column}.lucro .spark{margin-top:auto;padding-top:12px;height:110px}
+#t-periodo{text-align:right;font-size:12.5px}
+@media(max-width:560px){.lucro .l1{flex-wrap:wrap}.lucro .spark{height:84px}}
+.pn-mini{position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);align-items:baseline}
+.pn-mini b{color:var(--ink)}.pn-mini .delta{display:inline}
+.pn-form{position:relative;font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.pn-conta{position:relative;margin-top:10px;font-size:13px}.pn-conta summary{color:var(--mut);font-size:13px;min-height:28px}
+.pn-anel{display:flex;align-items:center;gap:16px;margin:14px 0 10px}
+.pn-anel svg{width:100px;height:100px;flex:none}
+.pn-big{font-size:32px;font-weight:700;line-height:1.1;margin:2px 0 6px}
+.pn-fat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:4px 0 0}.pn-fat b{font-size:20px}
+.pn-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pn-h{display:flex;align-items:center;gap:8px}.pn-h i{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.pn-kpi .val{margin:10px 0 2px}.pn-kpi .delta{font-size:12.5px}.pn-cpa{color:var(--ok)!important}.pn-cpa b{color:var(--ok)}
+.pn-flow{border:1px solid var(--ln);background:var(--p2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px}
+.pn-rk{font-size:13.5px}.pn-rk td,.pn-rk th{padding:10px 6px}.pn-rk td:first-child{min-width:0;max-width:none}.pn-rk td b{font-weight:500}
+#c-funil .fn-et .v{font-size:19px}
+@media(max-width:900px){.pn-l1,.pn-l2{grid-template-columns:minmax(0,1fr)}.pn-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pn-h1{font-size:22px}.pn-hm{display:none}.pn-kpi .val{font-size:20px}.pn-mini{font-size:13px}}
+@media(min-width:1000px){
+ body:has(.nav:not([hidden])) .topo{position:fixed;left:14px;bottom:18px;width:208px;z-index:12;padding:12px 12px 12px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--ln);flex-direction:row-reverse;justify-content:flex-end}
+ body:has(.nav:not([hidden])) .topo .marca{display:none}
+ body:has(.nav:not([hidden])) .topo > div{flex-direction:row-reverse;width:100%;justify-content:space-between}
+ body:has(.nav:not([hidden])) .topo .atual{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -464,12 +499,9 @@ h2{font-weight:600;letter-spacing:-.005em}
   <!-- PAINEL -->
   <section id="tela-painel" hidden>
     <div style="display:grid;gap:16px" id="painel">
-      <div class="seg" role="group" aria-label="Produto" id="grupo">
-        <button type="button" data-g="todos">Todos</button>
-        <button type="button" data-g="gold">🛁 Gold</button>
-        <button type="button" data-g="headspa">💆 Head Spa</button>
-      </div>
-      <div class="pills" role="group" aria-label="Período" id="periodo">
+      <div class="pn-top">
+        <div><h1 class="pn-h1">Painel de controle</h1><p class="pn-sub">Tudo que entrou e saiu no período</p></div>
+        <div class="pills" role="group" aria-label="Período" id="periodo">
         <button type="button" class="pill" data-de="0" data-ate="0">Hoje</button>
         <button type="button" class="pill" data-de="1" data-ate="1">Ontem</button>
         <button type="button" class="pill" data-de="6" data-ate="0">7 dias</button>
@@ -477,6 +509,7 @@ h2{font-weight:600;letter-spacing:-.005em}
         <button type="button" class="pill" data-de="29" data-ate="0">30 dias</button>
         <button type="button" class="pill" data-mes="1">Este mês</button>
         <button type="button" class="pill" id="pill-custom" data-custom="1">📅 Escolher datas</button>
+      </div>
       </div>
       <div class="card per-custom" id="per-custom" hidden>
         <div class="pc-linha">
@@ -486,32 +519,21 @@ h2{font-weight:600;letter-spacing:-.005em}
         <div class="linha-orc" style="margin-top:10px"><button class="acao verde" id="pc-ok" type="button" style="flex:1">Ver período</button><button class="acao" id="pc-cancelar" type="button" style="flex:1">Fechar</button></div>
         <p class="msg erro" id="pc-erro" style="margin-top:8px" hidden></p>
       </div>
+      <div class="seg" role="group" aria-label="Produto" id="grupo">
+        <button type="button" data-g="todos">Todos</button>
+        <button type="button" data-g="gold">🛁 Gold</button>
+        <button type="button" data-g="headspa">💆 Head Spa</button>
+      </div>
       <p class="aviso erro" id="erro-painel" hidden></p>
 
-      <section class="card meta" id="c-meta">
-        <div class="cab"><h2>🎯 Meta do dia</h2><span class="lbl" id="m-periodo"></span></div>
-        <div class="metas">
-          <div class="mbox" id="m1">
-            <div class="mtop"><span class="lbl">Meta 01 · ROAS de <b id="m1-alvo">5</b> ou mais</span><span class="st" id="m1-st">—</span></div>
-            <div class="mval" id="m1-val">—</div>
-            <p class="lbl" id="m1-txt"></p>
-          </div>
-          <div class="mbox" id="m2">
-            <div class="mtop"><span class="lbl">Meta 02 · Faturamento</span><span class="st" id="m2-st">—</span></div>
-            <div class="mval"><span id="m2-real">—</span> <small>de <span id="m2-meta">—</span></small></div>
-            <div class="mbar"><span id="m2-bar"></span></div>
-            <p class="lbl" id="m2-txt"></p>
-          </div>
-        </div>
-        <p class="lbl" id="m-base" style="margin:10px 0 0"></p>
-      </section>
-
-      <section class="hero">
+      <div class="pn-l1">
         <div class="card lucro" id="c-lucro">
-          <div class="l1"><span class="lbl" id="t-periodo">Lucro</span><span class="st pos" id="st-pos" hidden>▲ Lucrando</span><span class="st neg" id="st-neg" hidden>▼ No prejuízo</span></div>
+          <div class="l1"><span class="st pos" id="st-pos" hidden>▲ Lucrando no período</span><span class="st neg" id="st-neg" hidden>▼ Prejuízo no período</span><span class="lbl" id="t-periodo">Lucro</span></div>
           <div class="mega" id="v-lucro">—</div>
-          <span class="delta" id="d-lucro"></span>
+          <div class="pn-mini"><span>Margem <b id="v-margem">—</b></span><span>ROAS <b id="v-roas">—</b></span><span class="delta" id="d-lucro"></span></div>
+          <p class="pn-form">Faturamento − imposto 6% − gasto Meta − imposto Meta 12,5%</p>
           <svg class="spark" id="spark" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true" hidden></svg>
+          <details class="pn-conta"><summary>Ver a conta</summary>
           <div class="cascata">
             <div class="linha"><span>Faturamento</span><span class="trilho"><span class="barra" id="b-fat"></span></span><span class="num" id="q-fat">—</span></div>
             <div class="linha"><span>− Imposto (6%)</span><span class="trilho"><span class="barra" id="b-imp"></span></span><span class="num" id="q-imp">—</span></div>
@@ -519,36 +541,41 @@ h2{font-weight:600;letter-spacing:-.005em}
             <div class="linha"><span>− Imposto Meta (12,5%)</span><span class="trilho"><span class="barra" id="b-impm"></span></span><span class="num" id="q-impm">—</span></div>
             <div class="linha total"><span>= Lucro</span><span class="trilho"><span class="barra" id="b-lucro"></span></span><span class="num" id="q-lucro">—</span></div>
           </div>
+          </details>
         </div>
-        <div class="card roas">
-          <div>
-            <span class="lbl">ROAS</span>
-            <div class="roasn" id="v-roas">—</div>
-            <p class="roast">A cada R$ 1 no Meta voltaram <b id="roas-txt">—</b> de faturamento.</p>
-            <span class="delta" id="d-roas"></span>
-          </div>
-          <div><div class="medidor"><span class="agulha" id="agulha" hidden></span></div><div class="escala"><span>0</span><span>1,0</span><span>2,0</span><span>3+</span></div></div>
-          <div class="mini">
-            <div><span class="lbl">Vendas</span><b id="v-vendas">—</b><span class="delta" id="d-vendas"></span></div>
-            <div><span class="lbl">CPA</span><b id="v-cpa">—</b><span class="delta" id="d-cpa"></span></div>
-          </div>
-        </div>
-      </section>
 
-      <section class="tiles">
-        <div class="card"><div class="lbl">Faturamento líquido</div><div class="val" id="v-fat">—</div><span class="delta" id="d-fat"></span></div>
-        <div class="card"><div class="lbl">Gasto Meta</div><div class="val" id="v-gasto">—</div><span class="delta" id="d-gasto"></span></div>
-        <div class="card"><div class="lbl">Valor cheio das vendas</div><div class="val" id="v-bruto">—</div><span class="delta">antes da taxa da Kiwify</span></div>
+        <section class="card meta" id="c-meta">
+          <div class="cab"><h2>Meta do dia</h2><span class="lbl" id="m-periodo"></span></div>
+          <div class="pn-anel" id="m1">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="m1-arco" cx="50" cy="50" r="40" fill="none" stroke="#F7C04A" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/><text id="m1-pct" x="50" y="56" text-anchor="middle" fill="#F2F5F8" font-size="18" font-weight="700">—</text></svg>
+            <div><span class="lbl">ROAS de <b id="m1-alvo">5</b> ou mais</span><div class="pn-big" id="m1-val">—</div><span class="st" id="m1-st">—</span></div>
+          </div>
+          <p class="lbl" id="m1-txt" style="margin:0 0 14px"></p>
+          <div class="mtop"><span class="lbl">Faturamento</span><span class="st" id="m2-st">—</span></div>
+          <div class="pn-fat"><b id="m2-real">—</b><span class="lbl">de <span id="m2-meta">—</span></span></div>
+          <div class="mbar"><span id="m2-bar"></span></div>
+          <p class="lbl" id="m2-txt" style="margin:0"></p>
+          <p class="lbl" id="m-base" style="margin:8px 0 0;font-size:12px"></p>
+        </section>
+      </div>
+
+      <section class="pn-kpis">
+        <div class="card pn-kpi"><div class="pn-h"><i>💰</i><span class="lbl">Faturamento líquido</span></div><div class="val" id="v-fat">—</div><span class="delta" id="d-fat"></span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>📣</i><span class="lbl">Gasto Meta</span></div><div class="val" id="v-gasto">—</div><span class="delta" id="d-gasto"></span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>🛒</i><span class="lbl">Vendas aprovadas</span></div><div class="val" id="v-vendas">—</div><span class="delta pn-cpa">CPA <b id="v-cpa">—</b></span><span class="delta" id="d-vendas"></span><span class="delta" id="d-cpa"></span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>🧾</i><span class="lbl">Impostos</span></div><div class="val neg-t" id="v-impt">—</div><span class="delta">6% das vendas + 12,5% do Meta</span></div>
       </section>
 
       <div class="chips">
+        <span class="chip">Valor cheio das vendas<b id="v-bruto">—</b></span>
         <span class="chip">Pix/boleto pendentes<b id="c-pend">—</b></span>
         <span class="chip">Cartões recusados<b id="c-rec">—</b></span>
         <span class="chip">Reembolsos<b id="c-reemb">—</b></span>
         <span class="chip">Vendas sem UTM<b id="c-sem">—</b></span>
       </div>
+      <div hidden><b id="roas-txt"></b><span id="d-roas"></span><span id="agulha"></span></div>
 
-
+      <div class="pn-l2">
       <section class="card" id="c-funil">
         <div class="fn-cab"><h2>Funil de conversão</h2><span class="fn-tot" id="fn-tot"></span></div>
         <div class="fn" id="fn"></div>
@@ -556,6 +583,13 @@ h2{font-weight:600;letter-spacing:-.005em}
         <div class="fn-split" id="fn-split"></div>
         <p class="nota" id="fn-nota"></p>
       </section>
+        <section class="card" id="c-top">
+          <div class="cab"><h2>Melhores anúncios</h2><button type="button" class="pn-flow" id="top-flow">🌊 Flow</button></div>
+          <table class="pn-rk"><thead><tr><th>Anúncio</th><th>Vendas</th><th class="pn-hm">CPA</th><th>ROAS</th></tr></thead><tbody id="top-an"></tbody></table>
+          <p class="nota" id="top-nota"></p>
+        </section>
+      </div>
+
 
       <section class="card">
         <div class="cab"><h2>Faturamento, gasto e lucro por dia</h2>
@@ -941,7 +975,9 @@ function desenhar() {
   };
   delta('d-lucro', 'lucro', true, (v) => brl.format(v)); delta('d-fat', 'faturamento', true, (v) => brl.format(v)); delta('d-gasto', 'gasto', null, (v) => brl.format(v));
   delta('d-vendas', 'aprovadas', true, (v) => num.format(v)); delta('d-roas', 'roas', true, (v) => dec.format(v)); delta('d-cpa', 'cpa', false, (v) => brl.format(v));
-  spark();
+  txt('v-margem', a.faturamento ? ((a.lucro / a.faturamento) * 100).toFixed(1).replace('.', ',') + '%' : '—');
+  txt('v-impt', '−' + R((a.imposto || 0) + (a.imposto_meta || 0)));
+  spark(); topAnuncios();
   metaCard(a);
   funil(); selAtualizar(); produtos(); grafico();
 }
@@ -1014,6 +1050,9 @@ function metaCard(a) {
   $('m1-alvo').textContent = dec.format(alvo).replace(',00', '');
   const roas = a.roas;
   txt('m1-val', roas == null ? '—' : dec.format(roas), roas == null ? '' : roas >= alvo ? 'pos-t' : 'neg-t');
+  { const pr = roas == null ? 0 : Math.max(0, Math.min(1, roas / alvo)); const arc = $('m1-arco');
+    arc.setAttribute('stroke-dashoffset', (251.3 * (1 - pr)).toFixed(1)); arc.setAttribute('stroke', pr >= 1 ? '#B8F35A' : pr >= .6 ? '#F7C04A' : '#FF5A6A');
+    $('m1-pct').textContent = roas == null ? '—' : Math.round(pr * 100) + '%'; }
   const s1 = $('m1-st');
   if (roas == null) { s1.textContent = 'sem gasto'; s1.className = 'st wait'; $('m1-txt').textContent = ''; }
   else if (roas >= alvo) { s1.textContent = '✅ Batendo'; s1.className = 'st pos'; $('m1-txt').textContent = 'A cada R$ 1 investido voltaram ' + R(roas) + '. Margem de ' + dec.format(roas - alvo) + ' acima da meta.'; }
@@ -1045,6 +1084,21 @@ function metaCard(a) {
 }
 
 const compacto = (v) => (Math.abs(v) >= 1000 ? (v < 0 ? '−' : '') + 'R$ ' + (Math.abs(v) / 1000).toFixed(Math.abs(v) >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)));
+function topAnuncios() {
+  const tb = $('top-an'); tb.replaceChildren();
+  const ob = ((st.dados && st.dados.objetos) || []).filter((o) => o.nivel === 'anuncio' && o.vendas > 0);
+  ob.sort((x, y) => y.vendas - x.vendas || (y.roas || 0) - (x.roas || 0));
+  ob.slice(0, 6).forEach((o) => {
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); const nm = document.createElement('b'); nm.textContent = o.nome; const cp = document.createElement('span'); cp.className = 'camp'; cp.textContent = o.campanha || ''; td1.append(nm, cp);
+    const tv = document.createElement('td'); tv.textContent = num.format(o.vendas);
+    const tc = document.createElement('td'); tc.className = 'pn-hm'; tc.textContent = R(o.cpa);
+    const tr2 = document.createElement('td'); const rc = document.createElement('span'); rc.className = 'rc ' + faixa(o.roas); rc.textContent = o.roas == null ? '—' : dec.format(o.roas); tr2.append(rc);
+    tr.append(td1, tv, tc, tr2); tb.append(tr);
+  });
+  $('top-nota').textContent = ob.length ? '' : 'Nenhum anúncio vendeu neste período.';
+}
+
 function spark() {
   const sv = $('spark'), rows = (st.dados && st.dados.diario) || [];
   sv.replaceChildren(); sv.toggleAttribute('hidden', rows.length < 2); if (rows.length < 2) return;
@@ -1636,7 +1690,8 @@ $('pc-ok').addEventListener('click', () => {
   $('per-custom').hidden = true; marcarPeriodo(); carregar();
 });
 
-function marcarGrupo() { document.querySelectorAll('#grupo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g === st.grupo ? 'true' : 'false')); }
+function marcarGrupo() { $('top-flow').addEventListener('click', () => { const t = document.querySelector('[data-nivel=anuncio]'); if (t) t.click(); const f = $('rk-flow'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); $('rk-tabela').closest('.card').scrollIntoView({ behavior: 'smooth' }); });
+document.querySelectorAll('#grupo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.g === st.grupo ? 'true' : 'false')); }
 document.querySelectorAll('#grupo button').forEach((b) => b.addEventListener('click', () => { if (st.grupo === b.dataset.g) return; st.grupo = b.dataset.g; guardar.set('kc_grupo', st.grupo); marcarGrupo(); carregar(); if (cmp.on) cmpCarregar(); }));
 marcarGrupo();
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => selIrPara(t.dataset.nivel)));
