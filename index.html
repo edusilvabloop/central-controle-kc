@@ -420,7 +420,7 @@ h2{font-weight:600;letter-spacing:-.005em}
 .tip,.fl-tip{background:#151A21}
 /* menu: flutuante no celular */
 .nav{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);border-radius:24px;border:1px solid var(--ln);background:rgba(18,22,28,.86);padding:6px;gap:2px}
-.nav button{border-radius:18px;min-height:54px;font-size:10.5px;gap:3px;padding:0 2px;min-width:0}
+.nav button{border-radius:18px;min-height:54px;font-size:10px;gap:3px;padding:0 1px;min-width:0;letter-spacing:-.01em}
 .nav button i svg{width:21px;height:21px;display:block}
 .nav button[aria-current=page]{background:var(--ok);color:#0B1200;box-shadow:none}
 .nav .badge{background:var(--warn);color:#2A1C00}
@@ -473,6 +473,44 @@ h2{font-weight:600;letter-spacing:-.005em}
  body:has(.nav:not([hidden])) .topo > div{flex-direction:row-reverse;width:100%;justify-content:space-between}
  body:has(.nav:not([hidden])) .topo .atual{text-align:left}
 }
+
+/* Espião */
+#es-filtro .pill[aria-pressed=true]{background:#fff;color:#0B0D10}
+#es-filtro{gap:4px;padding:4px;border-radius:999px;background:var(--p2);border:1px solid var(--ln);max-width:100%}
+#es-filtro .pill{border:0;background:transparent;min-height:36px;font-size:13.5px}
+.es-alertas{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--warn);font-size:14px}
+.es-conc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.es-c{scroll-snap-align:start;text-align:left;border:1px solid var(--ln);background:var(--p2);border-radius:18px;padding:14px;display:grid;gap:12px;color:var(--ink);cursor:pointer;font:inherit}
+.es-c.on{border-color:rgba(184,243,90,.55);background:rgba(184,243,90,.08)}
+.es-c-top{display:flex;gap:12px;align-items:center}.es-c-nm{display:grid;gap:4px;min-width:0}.es-c-nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-foto{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:rgba(255,255,255,.08);border:1px solid var(--ln)}
+.es-foto.pq{width:26px;height:26px}
+img.vazia{visibility:visible;content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='9' r='4' fill='%238A94A3'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6' fill='%238A94A3'/%3E%3C/svg%3E")}
+.es-c-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.es-c-num div{display:grid;gap:2px}.es-c-num .lbl{font-size:11px}.es-c-num b{font-size:16px}
+.es-dom{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.es-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mut);width:max-content;white-space:nowrap}
+.es-chip.ok,.es-chip.concorrente{background:var(--oks);color:var(--ok)}.es-chip.warn,.es-chip.inspiracao{background:var(--warns);color:var(--warn)}.es-chip.rx{background:rgba(91,141,239,.16);color:#9DB8F5}
+.es-venc{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.es-v{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border:1px solid var(--ln);background:var(--p2);border-radius:18px;padding:12px}
+.es-v.tem{border-color:rgba(91,141,239,.35)}
+.es-capa{width:110px;height:196px;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.06)}
+.es-capa.vazia{content:none;color:transparent}
+.es-quadros.vazia{display:none}
+.es-v-corpo{display:grid;gap:8px;align-content:start}
+.es-v-h{display:flex;gap:8px;align-items:center}.es-v-h b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.es-chips{display:flex;flex-wrap:wrap;gap:6px}
+.es-leg{margin:0;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.es-v-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.es-v-ac .btn{min-height:36px;padding:0 14px;font-size:13px}.es-v-ac a{text-decoration:none;font-size:12.5px;display:inline-flex;align-items:center}
+.es-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow-y:auto}
+.es-det{width:min(760px,100%);background:#11161C;border-radius:22px}
+.es-sec{margin-top:16px}.es-sec h3{font-size:15px;margin:0 0 8px}.es-sec h4{font-size:13.5px;margin:14px 0 6px;color:var(--mut);font-weight:500}
+.es-p{margin:8px 0 0;font-size:14px;line-height:1.5}
+.es-quadros{display:block;width:100%;max-width:420px;margin:12px auto 0;border-radius:12px}
+.es-tl{margin:0;padding:0;list-style:none;display:grid;gap:8px}.es-tl li{display:grid;grid-template-columns:72px 1fr;gap:10px;font-size:13.5px}.es-tl b{color:var(--ok);font-weight:600}
+.es-ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px}
+.es-ad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.es-ad div{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px;display:grid;gap:2px}
+.es-q{margin:0 0 8px;padding:12px 14px;border-left:3px solid var(--ok);background:var(--p2);border-radius:0;font-size:14px;line-height:1.5}
+@media(max-width:560px){.es-venc{grid-template-columns:1fr}.es-v{grid-template-columns:90px minmax(0,1fr)}.es-capa{width:90px;height:160px}.es-ad{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -669,6 +707,44 @@ h2{font-weight:600;letter-spacing:-.005em}
   <!-- RECUPERAR -->
 
   <!-- FUNIS -->
+  <section id="tela-espiao" hidden>
+    <div style="display:grid;gap:16px">
+      <div class="pn-top">
+        <div><h1 class="pn-h1">Espião</h1><p class="pn-sub" id="es-sub">Concorrentes e anúncios vencedores do nicho</p></div>
+        <div class="pills" role="group" aria-label="Filtro" id="es-filtro">
+          <button type="button" class="pill" data-f="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="pill" data-f="raiox" aria-pressed="false">Com raio-x</button>
+          <button type="button" class="pill" data-f="concorrente" aria-pressed="false">Concorrentes</button>
+          <button type="button" class="pill" data-f="inspiracao" aria-pressed="false">Inspiração</button>
+        </div>
+      </div>
+      <p class="aviso erro" id="es-erro" hidden></p>
+      <section class="pn-kpis">
+        <div class="card pn-kpi"><div class="pn-h"><i>🕵️</i><span class="lbl">Anúncios vigiados</span></div><div class="val" id="es-k1">—</div><span class="delta" id="es-k1s"></span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>🏆</i><span class="lbl">Vencedores</span></div><div class="val" id="es-k2">—</div><span class="delta">30+ dias no ar ou 10+ versões</span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>🆕</i><span class="lbl">Novos em 7 dias</span></div><div class="val" id="es-k3">—</div><span class="delta">anúncios que começaram a rodar</span></div>
+        <div class="card pn-kpi"><div class="pn-h"><i>🔬</i><span class="lbl">Raio-x feitos</span></div><div class="val" id="es-k4">—</div><span class="delta">vídeos analisados quadro a quadro</span></div>
+      </section>
+      <section class="card" id="es-alertas-c" hidden><div class="cab"><h2>Alertas</h2></div><ul class="es-alertas" id="es-alertas"></ul></section>
+      <section class="card">
+        <div class="cab"><h2>Quem estamos vigiando</h2><span class="lbl" id="es-conc-n"></span></div>
+        <div class="es-conc" id="es-conc"></div>
+      </section>
+      <section class="card">
+        <div class="cab"><h2 id="es-venc-t">Anúncios vencedores</h2><button type="button" class="pn-flow" id="es-limpar" hidden>✕ Limpar filtro</button></div>
+        <div class="es-venc" id="es-venc"></div>
+        <p class="nota" id="es-nota"></p>
+      </section>
+    </div>
+  </section>
+
+  <div class="es-modal" id="es-modal" hidden>
+    <div class="card es-det" role="dialog" aria-modal="true" aria-labelledby="es-det-t">
+      <div class="cab"><h2 id="es-det-t">Raio-x</h2><button type="button" class="pn-flow" id="es-fechar">✕ Fechar</button></div>
+      <div id="es-det"></div>
+    </div>
+  </div>
+
   <section id="tela-funis" hidden>
     <div id="fn-lista-tela" style="display:grid;gap:14px">
       <section class="card">
@@ -858,6 +934,7 @@ h2{font-weight:600;letter-spacing:-.005em}
   <button type="button" data-tela="lancar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg></i>Lançar</button>
   <button type="button" data-tela="decisoes"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></i>Decisões<span class="badge" id="dc-badge" hidden></span></button>
   <button type="button" data-tela="recuperar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></i>Recuperar</button>
+  <button type="button" data-tela="espiao"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M10 15.5h4M3 13l2.5-7h3M21 13l-2.5-7h-3"/></svg></i>Espião</button>
   <button type="button" data-tela="funis"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></i>Funis</button>
   <button type="button" data-tela="notif"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i>Avisos</button>
 </nav>
@@ -891,6 +968,7 @@ function tela(nome) {
   $('tela-decisoes').hidden = nome !== 'decisoes';
   $('tela-tarefas').hidden = nome !== 'tarefas';
   $('tela-funis').hidden = nome !== 'funis';
+  $('tela-espiao').hidden = nome !== 'espiao';
   $('tela-lancar').hidden = nome !== 'lancar';
   $('nav').hidden = nome === 'entrar';
   document.querySelectorAll('.nav button').forEach((b) => { if (b.dataset.tela === nome) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -1084,6 +1162,92 @@ function metaCard(a) {
 }
 
 const compacto = (v) => (Math.abs(v) >= 1000 ? (v < 0 ? '−' : '') + 'R$ ' + (Math.abs(v) / 1000).toFixed(Math.abs(v) >= 10000 ? 0 : 1).replace('.', ',') + ' mil' : (v < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(v)));
+// ===== Espião: concorrentes e anúncios vencedores =====
+const es = { dados: null, filtro: 'todos', anunciante: null };
+const ES_PUB = 'https://pqmqdelhadkacsiryfeh.supabase.co/storage/v1/object/public/espiao/';
+const esImg = (url, cls, alt) => { const i = document.createElement('img'); i.className = cls; i.alt = alt || ''; i.loading = 'lazy'; i.onerror = () => { i.alt = ''; i.classList.add('vazia'); }; if (typeof url === 'string' && url.startsWith(ES_PUB)) i.src = url; else { i.alt = ''; i.classList.add('vazia'); } return i; };
+const esEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const ES_GRUPO = { concorrente: 'Concorrente', inspiracao: 'Inspiração', nicho: 'Nicho' };
+async function esCarregar() {
+  $('es-erro').hidden = true;
+  try {
+    const d = await chamar('espiao', { codigo: st.codigo, acao: 'painel' });
+    es.dados = d; esDesenhar();
+  } catch (e) { $('es-erro').textContent = 'Não foi possível carregar o Espião agora (' + e.message + ').'; $('es-erro').hidden = false; }
+}
+function esDesenhar() {
+  const d = es.dados; if (!d) return;
+  const r = d.resumo || {};
+  $('es-k1').textContent = num.format(r.ativos || 0); $('es-k1s').textContent = num.format(r.concorrentes || 0) + ' concorrentes na lista';
+  $('es-k2').textContent = num.format(r.vencedores || 0); $('es-k3').textContent = num.format(r.novos_7d || 0); $('es-k4').textContent = num.format(r.analisados || 0);
+  $('es-sub').textContent = 'Concorrentes e anúncios vencedores do nicho' + (d.atualizado ? ' · ronda de ' + new Date(d.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
+  const al = d.alertas || []; $('es-alertas-c').hidden = !al.length; $('es-alertas').replaceChildren(...al.map((t) => esEl('li', '', t)));
+  const cc = $('es-conc'); cc.replaceChildren();
+  (d.concorrentes || []).forEach((c) => {
+    const b = esEl('button', 'es-c' + (es.anunciante === c.nome ? ' on' : '')); b.type = 'button';
+    const top = esEl('div', 'es-c-top'); top.append(esImg(c.foto, 'es-foto', c.nome));
+    const nm = esEl('div', 'es-c-nm'); nm.append(esEl('b', '', c.nome), esEl('span', 'es-chip ' + (c.grupo || ''), ES_GRUPO[c.grupo] || c.grupo || '')); top.append(nm);
+    const g = esEl('div', 'es-c-num');
+    [['Ativos', c.ativos], ['Novos 7d', c.novos_7d], ['Vencedores', c.vencedores], ['Mais antigo', c.mais_antigo != null ? c.mais_antigo + ' d' : '—']].forEach(([l, v]) => { const x = esEl('div'); x.append(esEl('span', 'lbl', l), esEl('b', '', String(v ?? 0))); g.append(x); });
+    b.append(top, g); if (c.dominios) b.append(esEl('span', 'es-dom', c.dominios));
+    b.addEventListener('click', () => { es.anunciante = es.anunciante === c.nome ? null : c.nome; esDesenhar(); $('es-venc').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    cc.append(b);
+  });
+  $('es-conc-n').textContent = (d.concorrentes || []).length + ' páginas · toque para filtrar';
+  let vs = d.vencedores || [];
+  if (es.filtro === 'raiox') vs = vs.filter((v) => v.analise);
+  else if (es.filtro !== 'todos') vs = vs.filter((v) => v.grupo === es.filtro);
+  if (es.anunciante) vs = vs.filter((v) => v.anunciante === es.anunciante);
+  $('es-venc-t').textContent = es.anunciante ? 'Anúncios de ' + es.anunciante : 'Anúncios vencedores';
+  $('es-limpar').hidden = !es.anunciante;
+  const vv = $('es-venc'); vv.replaceChildren();
+  vs.forEach((v) => {
+    const c = esEl('article', 'es-v' + (v.analise ? ' tem' : ''));
+    c.append(esImg(v.capa_url, 'es-capa', 'Capa do anúncio'));
+    const corpo = esEl('div', 'es-v-corpo');
+    const h = esEl('div', 'es-v-h'); h.append(esImg(v.foto_url, 'es-foto pq', v.anunciante), esEl('b', '', v.anunciante || '?')); corpo.append(h);
+    const chips = esEl('div', 'es-chips');
+    chips.append(esEl('span', 'es-chip ' + (v.status === 'vencedor' ? 'ok' : 'warn'), (v.status === 'vencedor' ? '🏆 ' : '📈 ') + v.dias + ' dias no ar'));
+    if (v.versoes > 1) chips.append(esEl('span', 'es-chip', v.versoes + ' versões'));
+    if (v.formato && v.formato !== '?') chips.append(esEl('span', 'es-chip', v.formato));
+    if (v.analise) chips.append(esEl('span', 'es-chip rx', '🔬 raio-x'));
+    corpo.append(chips, esEl('p', 'es-leg', v.legenda || ''));
+    if (v.destino) { let host = v.destino; try { host = new URL(v.destino).hostname.replace(/^www\./, ''); } catch (e) {} corpo.append(esEl('span', 'es-dom', '→ ' + host)); }
+    const ac = esEl('div', 'es-v-ac');
+    if (v.analise) { const b = esEl('button', 'btn', 'Ver raio-x e adaptação'); b.type = 'button'; b.addEventListener('click', () => esDetalhe(v)); ac.append(b); }
+    const lk = esEl('a', 'pn-flow', 'Abrir na Biblioteca ↗'); lk.href = 'https://www.facebook.com/ads/library/?id=' + encodeURIComponent(v.ad_id); lk.target = '_blank'; lk.rel = 'noopener'; ac.append(lk);
+    corpo.append(ac); c.append(corpo); vv.append(c);
+  });
+  $('es-nota').textContent = vs.length ? '' : 'Nenhum anúncio neste filtro.';
+}
+function esDetalhe(v) {
+  const a = v.analise || {}, ad = a.adaptacao || {};
+  $('es-det-t').textContent = 'Raio-x · ' + (v.anunciante || '');
+  const box = $('es-det'); box.replaceChildren();
+  const sec = (t) => { const s = esEl('section', 'es-sec'); s.append(esEl('h3', '', t)); box.append(s); return s; };
+  const s0 = esEl('div', 'es-chips'); s0.append(esEl('span', 'es-chip ok', v.dias + ' dias no ar'), esEl('span', 'es-chip', 'Nota ' + (a.nota ?? '—') + '/10')); box.append(s0);
+  if (a.formato_video) box.append(esEl('p', 'es-p', a.formato_video));
+  (a.quadros || []).forEach((u) => { const i = esImg(u, 'es-quadros', 'Quadros do vídeo'); box.append(i); });
+  sec('Gancho').append(esEl('p', 'es-p', a.gancho || '—'));
+  const se = sec('Estrutura'); const ol = esEl('ol', 'es-tl'); (a.estrutura || []).forEach((x) => { const li = esEl('li'); li.append(esEl('b', '', x.t), esEl('span', '', x.o)); ol.append(li); }); se.append(ol);
+  const sl = sec('Elementos persuasivos'); const ul = esEl('ul', 'es-ul'); (a.elementos || []).forEach((x) => ul.append(esEl('li', '', x))); sl.append(ul);
+  if (a.oferta) sec('Oferta').append(esEl('p', 'es-p', a.oferta));
+  const sa = sec('Adaptação para o Spa de Banho Gold');
+  const g = esEl('div', 'es-ad'); [['Conceito', ad.conceito], ['Ângulo', ad.angulo], ['Persona', ad.persona], ['Mídia', ad.midia]].forEach(([l, x]) => { const d = esEl('div'); d.append(esEl('span', 'lbl', l), esEl('b', '', x || '—')); g.append(d); }); sa.append(g);
+  sa.append(esEl('p', 'lbl', 'Para o Meta, cada adaptação do Espião é um conceito diferente (ângulo, persona e tipo de mídia), não só um gancho novo.'));
+  const ro = esEl('ol', 'es-ul'); (ad.roteiro || []).forEach((x) => ro.append(esEl('li', '', x))); sa.append(esEl('h4', '', 'Roteiro'), ro);
+  if (ad.legenda) { sa.append(esEl('h4', '', 'Legenda')); const q = esEl('blockquote', 'es-q', ad.legenda); sa.append(q); const cp = esEl('button', 'pn-flow', 'Copiar legenda'); cp.type = 'button'; cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(ad.legenda); cp.textContent = 'Copiada'; } catch (e) { cp.textContent = 'Não deu para copiar'; } }); sa.append(cp); }
+  if (ad.titulo_link) sa.append(esEl('p', 'es-p', 'Título do link: ' + ad.titulo_link));
+  if (ad.aviso) sa.append(esEl('p', 'aviso', '⚠️ ' + ad.aviso));
+  $('es-modal').hidden = false; document.body.style.overflow = 'hidden'; $('es-fechar').focus();
+}
+function esFechar() { $('es-modal').hidden = true; document.body.style.overflow = ''; }
+$('es-fechar').addEventListener('click', esFechar);
+$('es-modal').addEventListener('click', (e) => { if (e.target === $('es-modal')) esFechar(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('es-modal').hidden) esFechar(); });
+$('es-limpar').addEventListener('click', () => { es.anunciante = null; esDesenhar(); });
+document.querySelectorAll('#es-filtro .pill').forEach((b) => b.addEventListener('click', () => { es.filtro = b.dataset.f; document.querySelectorAll('#es-filtro .pill').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); esDesenhar(); }));
+
 function topAnuncios() {
   const tb = $('top-an'); tb.replaceChildren();
   const ob = ((st.dados && st.dados.objetos) || []).filter((o) => o.nivel === 'anuncio' && o.vendas > 0);
@@ -1697,7 +1861,7 @@ marcarGrupo();
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => selIrPara(t.dataset.nivel)));
 $('busca').addEventListener('input', (e) => { st.busca = e.target.value; ranking(); });
 $('ordem').addEventListener('change', (e) => { st.ordem = e.target.value; ranking(); });
-$('recarregar').addEventListener('click', () => { if (!$('tela-funis').hidden) { if (!fn.atual) fnCarregar(); } else if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
+$('recarregar').addEventListener('click', () => { if (!$('tela-espiao').hidden) { esCarregar(); return; } if (!$('tela-funis').hidden) { if (!fn.atual) fnCarregar(); } else if (!$('tela-tarefas').hidden) tfCarregar(); else if (!$('tela-recuperar').hidden) rcCarregar(); else if (!$('tela-decisoes').hidden) dcCarregar(); else carregar(); });
 
 const lcRot = { inedito: ['inédito', 'bom'], ja_rodou: ['já rodou', 'ruim'] };
 function lcMsg(t) { $('lc-msg').textContent = t || ''; }
@@ -1857,7 +2021,7 @@ $('lc-atualizar').addEventListener('click', lcCarregar);
 $('lc-file').addEventListener('change', (e) => lcEnviar([...e.target.files]));
 $('lc-drop').addEventListener('dragover', (e) => e.preventDefault());
 $('lc-drop').addEventListener('drop', (e) => { e.preventDefault(); lcEnviar([...e.dataTransfer.files]); });
-document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); if (b.dataset.tela === 'lancar') lcCarregar(); if (b.dataset.tela === 'funis' && !fn.atual) fnCarregar(); }));
+document.querySelectorAll('.nav button').forEach((b) => b.addEventListener('click', () => { tela(b.dataset.tela); if (b.dataset.tela === 'painel') grafico(); if (b.dataset.tela === 'recuperar') rcCarregar(); if (b.dataset.tela === 'decisoes') dcCarregar(); if (b.dataset.tela === 'tarefas') tfCarregar(); if (b.dataset.tela === 'lancar') lcCarregar(); if (b.dataset.tela === 'funis' && !fn.atual) fnCarregar(); if (b.dataset.tela === 'espiao') esCarregar(); }));
 new ResizeObserver(() => { if (!$('tela-painel').hidden) grafico(); }).observe($('grafico'));
 document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' || !st.codigo) return; if (!$('tela-painel').hidden) carregar(); if (!$('tela-recuperar').hidden) rcCarregar(); if (!$('tela-tarefas').hidden) tfCarregar(); });
 setInterval(() => { if (document.visibilityState === 'visible' && st.codigo && !$('tela-painel').hidden) carregar(); }, 120000);
